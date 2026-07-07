@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>經絡 · Akupunktur Lernkarten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211f1c;
+    --ink-soft:#4a453d;
+    --paper:#f2ead6;
+    --paper-raised:#faf5e7;
+    --paper-line: rgba(33,31,28,0.08);
+    --jade:#3f6b58;
+    --jade-deep:#2c4d3f;
+    --jade-tint: rgba(63,107,88,0.12);
+    --cinnabar:#b13a28;
+    --cinnabar-tint: rgba(177,58,40,0.12);
+    --gold:#b8903f;
+    --gold-tint: rgba(184,144,63,0.16);
+    --azure:#2f5f74;
+    --azure-tint: rgba(47,95,116,0.14);
+    --plum:#7a4a6b;
+    --plum-tint: rgba(122,74,107,0.14);
+    --stone:#8a8274;
+    --shadow: 0 10px 30px rgba(33,31,28,0.14);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(63,107,88,0.10), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(177,58,40,0.07), transparent 55%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 90px;}
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex; align-items:center; gap:18px;
+    margin-bottom:22px;
+  }
+  .seal{
+    width:56px;height:56px;flex:0 0 auto;border-radius:50%;
+    background:linear-gradient(155deg,var(--cinnabar),#8f2d1f);
+    display:flex;align-items:center;justify-content:center;
+    color:#f2ead6;font-family:'Noto Serif TC',serif;font-size:26px;font-weight:700;
+    box-shadow:var(--shadow);
+  }
+  header h1{
+    font-family:'Noto Serif TC',serif; font-size:26px; margin:0; letter-spacing:0.01em;
+    color:var(--ink);
+  }
+  header p{margin:2px 0 0; color:var(--ink-soft); font-size:13.5px;}
+
+  /* ---------- Nav Tabs ---------- */
+  nav.tabs{
+    display:flex; gap:6px; background:var(--paper-raised);
+    padding:5px; border-radius:14px; border:1px solid var(--paper-line);
+    margin-bottom:22px; box-shadow: inset 0 1px 2px rgba(33,31,28,0.04);
+  }
+  nav.tabs button{
+    flex:1; border:none; background:transparent; padding:10px 8px;
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px; color:var(--ink-soft);
+    border-radius:10px; cursor:pointer; transition:all .18s ease;
+  }
+  nav.tabs button.active{
+    background:var(--jade); color:#fff; box-shadow:0 4px 10px rgba(44,77,63,0.35);
+  }
+  nav.tabs button:not(.active):hover{ background:var(--jade-tint); color:var(--jade-deep); }
+
+  /* ---------- Filters ---------- */
+  .filters{
+    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;
+  }
+  .filters select{
+    font-family:'Inter',sans-serif; font-size:13px; font-weight:600;
+    padding:9px 12px; border-radius:10px; border:1px solid var(--paper-line);
+    background:var(--paper-raised); color:var(--ink); cursor:pointer;
+  }
+  .chip-count{
+    margin-left:auto; align-self:center; font-size:12.5px; color:var(--stone); font-weight:600;
+  }
+
+  /* ---------- Meridian progress line (signature element) ---------- */
+  .meridian-track{
+    position:relative; height:34px; margin:6px 4px 24px;
+  }
+  .meridian-track svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .meridian-track .path-bg{ stroke:var(--paper-line); stroke-width:2; fill:none; }
+  .meridian-track .path-fg{ stroke:var(--jade); stroke-width:2; fill:none; transition: stroke-dashoffset .4s ease; }
+  .meridian-dot{
+    transition: fill .25s ease, r .25s ease;
+  }
+
+  /* ---------- Card area ---------- */
+  .stage{ display:flex; flex-direction:column; align-items:center; }
+
+  .flashcard{
+    width:100%; max-width:640px; min-height:260px;
+    background:var(--paper-raised); border-radius:var(--radius);
+    border:1px solid var(--paper-line); box-shadow:var(--shadow);
+    padding:30px 30px 26px; cursor:pointer; position:relative;
+    display:flex; flex-direction:column;
+    transition: transform .12s ease;
+  }
+  .flashcard:active{ transform: scale(0.995); }
+  .card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:18px;}
+  .badge{
+    display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.03em;
+    text-transform:uppercase; padding:5px 10px; border-radius:999px;
+    background:var(--jade-tint); color:var(--jade-deep);
+  }
+  .badge.modul-b{ background:var(--cinnabar-tint); color:var(--cinnabar); }
+  .badge.modul-c{ background:var(--gold-tint); color:var(--gold); }
+  .badge.modul-d{ background:var(--azure-tint); color:var(--azure); }
+  .badge.modul-e{ background:var(--plum-tint); color:var(--plum); }
+  .pin{
+    font-size:11.5px; font-weight:700; color:var(--gold); display:flex; align-items:center; gap:4px;
+  }
+  .card-body{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px;}
+  .q-label{ font-size:12px; font-weight:700; color:var(--stone); text-transform:uppercase; letter-spacing:.06em;}
+  .q-text{ font-family:'Noto Serif TC',serif; font-size:21px; line-height:1.45; color:var(--ink);}
+  .a-text{ font-size:15.5px; line-height:1.6; color:var(--ink-soft); border-top:1px dashed var(--paper-line); padding-top:14px; margin-top:4px;}
+  .flip-hint{ text-align:center; font-size:12px; color:var(--stone); margin-top:16px;}
+
+  .controls{ display:flex; align-items:center; gap:10px; margin-top:22px; width:100%; max-width:640px; }
+  .controls .side-btns{ display:flex; gap:8px; }
+  button.ctl{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    border:1px solid var(--paper-line); background:var(--paper-raised); color:var(--ink);
+    padding:10px 14px; border-radius:12px; cursor:pointer; transition:all .15s ease;
+  }
+  button.ctl:hover{ border-color:var(--jade); color:var(--jade-deep); }
+  button.ctl.primary{ background:var(--jade); color:#fff; border-color:var(--jade); }
+  button.ctl.primary:hover{ background:var(--jade-deep); }
+  button.ctl.warn{ background:var(--cinnabar); color:#fff; border-color:var(--cinnabar); }
+  button.ctl.warn:hover{ background:#8f2d1f; }
+  .spacer{flex:1;}
+
+  .rating-row{ display:flex; gap:10px; width:100%; max-width:640px; margin-top:14px; }
+  .rating-row button{ flex:1; }
+
+  /* ---------- Quiz ---------- */
+  .quiz-card{
+    background:var(--paper-raised); border-radius:var(--radius); border:1px solid var(--paper-line);
+    box-shadow:var(--shadow); padding:28px 28px 22px; max-width:640px; width:100%;
+  }
+  .quiz-q{ font-family:'Noto Serif TC',serif; font-size:20px; line-height:1.45; margin-bottom:20px;}
+  .opt{
+    display:block; width:100%; text-align:left; padding:13px 16px; margin-bottom:10px;
+    border-radius:12px; border:1.5px solid var(--paper-line); background:var(--paper);
+    font-family:'Inter',sans-serif; font-size:14px; color:var(--ink); cursor:pointer; line-height:1.4;
+    transition:all .15s ease;
+  }
+  .opt:hover:not(:disabled){ border-color:var(--jade); background:var(--jade-tint); }
+  .opt.correct{ border-color:var(--jade); background:var(--jade-tint); color:var(--jade-deep); font-weight:600;}
+  .opt.wrong{ border-color:var(--cinnabar); background:var(--cinnabar-tint); color:var(--cinnabar); font-weight:600;}
+  .opt:disabled{ cursor:default; }
+  .quiz-footer{ display:flex; align-items:center; margin-top:6px; }
+  .score-pill{
+    font-weight:700; font-size:13.5px; color:var(--jade-deep); background:var(--jade-tint);
+    padding:6px 12px; border-radius:999px;
+  }
+
+  .result-screen{ text-align:center; padding:20px 10px; }
+  .result-score{ font-family:'Noto Serif TC',serif; font-size:54px; color:var(--jade-deep); margin:6px 0;}
+  .review-list{ text-align:left; margin-top:22px; display:flex; flex-direction:column; gap:10px;}
+  .review-item{ padding:12px 14px; border-radius:12px; border:1px solid var(--paper-line); background:var(--paper);}
+  .review-item .rq{ font-weight:600; font-size:14px; margin-bottom:4px;}
+  .review-item .ra{ font-size:13px; color:var(--ink-soft);}
+  .review-item.miss{ border-left:4px solid var(--cinnabar); }
+  .review-item.hit{ border-left:4px solid var(--jade); }
+
+  /* ---------- Browser / table view ---------- */
+  .browse-list{ display:flex; flex-direction:column; gap:10px; }
+  .browse-item{
+    background:var(--paper-raised); border:1px solid var(--paper-line); border-radius:14px;
+    padding:16px 18px;
+  }
+  .browse-item .cat-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .browse-item .q{ font-weight:700; font-size:14.5px; margin-bottom:6px; }
+  .browse-item .a{ font-size:13.5px; color:var(--ink-soft); line-height:1.55;}
+
+  .point-table{ width:100%; border-collapse:collapse; margin-top:8px; font-size:13px;}
+  .point-table th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--stone); padding:8px 10px; border-bottom:2px solid var(--paper-line);}
+  .point-table td{ padding:10px; border-bottom:1px solid var(--paper-line); vertical-align:top;}
+  .point-code{ font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--jade-deep); white-space:nowrap;}
+  .point-table tr:hover td{ background:var(--jade-tint); }
+
+  .section-title{
+    font-family:'Noto Serif TC',serif; font-size:19px; margin:26px 0 10px; color:var(--ink);
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-title::after{ content:''; flex:1; height:1px; background:var(--paper-line); }
+
+  .empty-state{ text-align:center; padding:50px 20px; color:var(--stone); }
+
+  footer{ text-align:center; margin-top:50px; font-size:12px; color:var(--stone); }
+
+  @media (max-width:560px){
+    .q-text{font-size:18px;} .result-score{font-size:42px;}
+    .controls{flex-wrap:wrap;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="seal">針</div>
+    <div>
+      <h1>Akupunktur Lernkarten</h1>
+      <p>Zusatzbezeichnung Akupunktur · Modul 1 – 4</p>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="cards" class="active">Karteikarten</button>
+    <button data-tab="quiz">Quiz</button>
+    <button data-tab="browse">Alle Fakten</button>
+    <button data-tab="points">Punkte-Tabellen</button>
+  </nav>
+
+  <div class="filters">
+    <select id="modFilter"></select>
+    <select id="catFilter"></select>
+    <span class="chip-count" id="countLabel"></span>
+  </div>
+
+  <!-- CARDS TAB -->
+  <section id="tab-cards">
+    <div class="meridian-track"><svg id="cardTrackSvg" viewBox="0 0 600 34" preserveAspectRatio="none"></svg></div>
+    <div class="stage">
+      <div class="flashcard" id="flashcard">
+        <div class="card-top">
+          <span class="badge" id="fcBadge">Kategorie</span>
+          <span class="pin" id="fcPin" style="visibility:hidden;">★ Prüfungsrelevant</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="q-label">Frage</div>
+            <div class="q-text" id="fcQuestion">—</div>
+          </div>
+          <div class="a-text" id="fcAnswer" style="display:none;">—</div>
+        </div>
+        <div class="flip-hint" id="fcHint">Zum Umdrehen tippen</div>
+      </div>
+
+      <div class="controls">
+        <button class="ctl" id="btnPrev">◀ Zurück</button>
+        <button class="ctl" id="btnShuffle">⤮ Mischen</button>
+        <div class="spacer"></div>
+        <span class="chip-count" id="fcPos">1 / 1</span>
+        <div class="spacer"></div>
+        <button class="ctl primary" id="btnNext">Weiter ▶</button>
+      </div>
+      <div class="rating-row" id="ratingRow" style="display:none;">
+        <button class="ctl warn" id="btnAgain">Nochmal üben</button>
+        <button class="ctl primary" id="btnKnown">Weiß ich ✓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ TAB -->
+  <section id="tab-quiz" style="display:none;">
+    <div id="quizIntro">
+      <div class="quiz-card">
+        <div class="quiz-q">Bereit für ein Quiz?</div>
+        <p style="color:var(--ink-soft);font-size:14px;line-height:1.6;">
+          Wähle oben ein Modul/eine Kategorie zum Filtern (optional) und starte. Du bekommst Multiple-Choice-Fragen aus dem gefilterten Fragenpool.
+        </p>
+        <label style="font-size:13px;font-weight:600;color:var(--ink-soft);">Anzahl Fragen:
+          <select id="quizLen" style="margin-left:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--paper-line);font-weight:600;">
+            <option value="10">10</option>
+            <option value="15" selected>15</option>
+            <option value="20">20</option>
+            <option value="9999">Alle</option>
+          </select>
+        </label>
+        <div style="margin-top:18px;"><button class="ctl primary" id="btnStartQuiz">Quiz starten</button></div>
+      </div>
+    </div>
+
+    <div id="quizPlay" style="display:none;">
+      <div class="meridian-track"><svg id="quizTrackSvg" viewBox="0 0 600 34" preserveAspectRatio="none"></svg></div>
+      <div class="quiz-card">
+        <span class="badge" id="quizBadge">Kategorie</span>
+        <div class="quiz-q" id="quizQ" style="margin-top:14px;">—</div>
+        <div id="quizOpts"></div>
+        <div class="quiz-footer">
+          <span class="score-pill" id="quizScorePill">0 / 0</span>
+          <div class="spacer"></div>
+          <button class="ctl primary" id="btnNextQ" style="display:none;">Nächste Frage ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizResult" style="display:none;">
+      <div class="quiz-card result-screen">
+        <div style="font-size:13px;color:var(--stone);font-weight:700;text-transform:uppercase;letter-spacing:.05em;">Ergebnis</div>
+        <div class="result-score" id="resultScore">0/0</div>
+        <div id="resultMsg" style="color:var(--ink-soft);font-size:14px;"></div>
+        <button class="ctl primary" id="btnRetryQuiz" style="margin-top:16px;">Neues Quiz</button>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE TAB -->
+  <section id="tab-browse" style="display:none;">
+    <div class="browse-list" id="browseList"></div>
+  </section>
+
+  <!-- POINTS TAB -->
+  <section id="tab-points" style="display:none;">
+    <div class="section-title">🫁 Lungen-Meridian</div>
+    <table class="point-table" id="lungeTable"></table>
+    <div class="section-title">🌀 Dickdarm-Meridian</div>
+    <table class="point-table" id="dickdarmTable"></table>
+    <div class="section-title">🍚 Magen-Meridian</div>
+    <table class="point-table" id="magenTable"></table>
+    <div class="section-title">🌾 Milz-Pankreas-Meridian</div>
+    <table class="point-table" id="milzpankreasTable"></table>
+    <div class="section-title">☯️ Ren Mai Meridian</div>
+    <table class="point-table" id="renmaiTable"></table>
+    <div class="section-title">💓 Herz-Meridian</div>
+    <table class="point-table" id="herzTable"></table>
+    <div class="section-title">🔺 Dünndarm-Meridian</div>
+    <table class="point-table" id="duenndarmTable"></table>
+    <div class="section-title">💧 Blasen-Meridian</div>
+    <table class="point-table" id="blaseTable"></table>
+    <div class="section-title">⚫ Nieren-Meridian</div>
+    <table class="point-table" id="niereTable"></table>
+    <div class="section-title">🀄 Du Mai Meridian</div>
+    <table class="point-table" id="dumaiTable"></table>
+    <div class="section-title">❤️ Perikard-Meridian</div>
+    <table class="point-table" id="perikardTable"></table>
+    <div class="section-title">🔥 San Jiao-Meridian</div>
+    <table class="point-table" id="sanjiaoTable"></table>
+    <div class="section-title">🌊 Gallenblasen-Meridian</div>
+    <table class="point-table" id="gallenblaseTable"></table>
+    <div class="section-title">🌳 Leber-Meridian</div>
+    <table class="point-table" id="leberTable"></table>
+    <div class="section-title">✦ Extrapunkte</div>
+    <table class="point-table" id="extraTable"></table>
+  </section>
+
+  <footer>經絡 Akupunktur Lernkarten · Inhalte aus Modul 1 (Lunge, Dickdarm), Modul 2 (Magen, Milz-Pankreas, Ren Mai), Modul 3 (Herz, Dünndarm, Blase, Niere, Du Mai) &amp; Modul 4 (Perikard, San Jiao, Gallenblase, Leber, Extrapunkte)</footer>
+</div>
+
+<script>
+/* =================== DATA =================== */
+const FAKTEN_LUNGE = [
+{"kategorie":"Geschichte","frage":"Wann war die Shang Dynastie?","antwort":"1600 - 1066 v. Chr., harmonisches Weltbild, Ahnenverehrung, Wurzeln der Ganzheitsmedizin"},
+{"kategorie":"Geschichte","frage":"Was war das 'Goldene Zeitalter' der chinesischen Medizin?","antwort":"500-200 v. Chr., Huangdi einigt die Reiche, Huang Di Neijing (Lehrbuch des Gelben Kaisers) entsteht: Akupunktur, Moxibustion, Schröpfen, Zungen-/Pulsdiagnose, 5 Elemente, Qi, Yin/Yang"},
+{"kategorie":"Geschichte","frage":"Wer war Soulie de Morant und was war sein Beitrag?","antwort":"Franzose (1879-1955), brachte nach der Öffnung Chinas durch die Opiumkriege die theoretischen Hintergründe der Akupunktur nach Europa (Qi=Energie, Meridiane)"},
+{"kategorie":"Geschichte","frage":"Wer initiierte die GERAC-Studien und wann?","antwort":"A. Molsberger und H.J. Trampisch, 2000-2007; zeigten Akupunktur signifikant besser als Standardtherapie bei chronischer Gonarthrose und Kreuzschmerz"},
+{"kategorie":"Geschichte","frage":"Wann wurde Akupunktur in die kassenärztliche Versorgung aufgenommen?","antwort":"2006 durch den G-BA (BGA), nach den GERAC-Studien"},
+{"kategorie":"Geschichte","frage":"Was berichtete James Reston 1971?","antwort":"In der New York Times über postoperative Analgesie mit Akupunktur und Moxibustion in Peking - Startpunkt der westlichen Aufmerksamkeit"},
+{"kategorie":"Wissenschaft","frage":"Was zeigte die Cochrane-Analyse zur Migräneprophylaxe?","antwort":"Akupunktur reduziert die Kopfschmerzhäufigkeit; Effekt über Sham ist vorhanden aber klein; ähnlich wirksam wie prophylaktische Medikamente"},
+{"kategorie":"Wissenschaft","frage":"Was zeigte die GERAC-Studie zum Kreuzschmerz?","antwort":"Akupunktur wirkt etwa doppelt so gut wie Standardtherapie; kein signifikanter Unterschied zwischen Verum und Sham-Akupunktur"},
+{"kategorie":"Wissenschaft","frage":"Wie groß ist die Streuung der Punktlokalisation bei Akupunkturpunkten (Molsberger et al.)?","antwort":"Erheblich, z.B. ST-36 Feld von 20,7 cm² - deshalb Vorschlag 'Akupunkturfeld' statt 'Akupunkturpunkt'"},
+{"kategorie":"Wissenschaft","frage":"Was zeigte die Vickers Metaanalyse 2018 zu chronischen Schmerzen?","antwort":"Akupunktur signifikant besser als Sham und keine Akupunktur (p<0.001), Analyse von 29 Studien mit 17.896 Patienten"},
+{"kategorie":"Tao und Qi","frage":"Was bedeutet Tao laut Laotse?","antwort":"'Das Tao, das sich beschreiben lässt, ist nicht das wirkliche Tao' - Übersetzungen: Das Absolute, der Sinn, der Weg"},
+{"kategorie":"Tao und Qi","frage":"Nenne die 5 Eigenschaften des Qi","antwort":"Polaritäten, Symmetrie, Rhythmik, Selbstähnlichkeit (Fraktal), Dynamik"},
+{"kategorie":"Tao und Qi","frage":"Welche Formen von Qi gibt es?","antwort":"Zong Qi (Atmung/Lunge), Gu Qi (Nahrung/Magen), Yuan Qi (Erb-Qi/Niere), Wei Qi (Abwehr), Shen (Geist)"},
+{"kategorie":"Yin und Yang","frage":"Nenne typische Yin-Yang Gegensatzpaare","antwort":"Nacht/Tag, Mond/Sonne, Kalt/Heiß, Wasser/Feuer, Winter/Sommer, Unten/Oben, Ruhe/Bewegung, Passiv/Aktiv, Frau/Mann"},
+{"kategorie":"Yin und Yang","frage":"Was ist Gesundheit im Sinne von Yin und Yang?","antwort":"Das dynamische Gleichgewicht von Yin und Yang (tags mehr Yang, nachts mehr Yin)"},
+{"kategorie":"Yin und Yang","frage":"Was sind die 8 Krankheitsstadien?","antwort":"Kombination aus Yang-dominant/Yin-dominant mit Fülle (meist akut), rezidivierend/chronisch aktiviert, Leere (meist chronisch), plus ausgeglichen=gesund"},
+{"kategorie":"Yin und Yang","frage":"Nenne Symptome von Yang-Fülle, Yang-Leere, Yin-Fülle, Yin-Leere","antwort":"Yang-Fülle: Entzündung, Hyper...; Yang-Leere: Antriebsarm, Frieren; Yin-Fülle: Ödem, wässriger Schnupfen; Yin-Leere: Substanzverlust, Osteoporose"},
+{"kategorie":"Yin Yang Körperregionen","frage":"Ordne zu: innen/außen, medial/lateral, unten/oben, ventral/dorsal","antwort":"Yin: innen, medial, unten, ventral. Yang: außen, lateral, oben, dorsal"},
+{"kategorie":"5 Elemente","frage":"Was ist der Shen-Zyklus?","antwort":"Erzeugungszyklus: Holz - Feuer - Erde - Metall - Wasser (physiologisch)"},
+{"kategorie":"5 Elemente","frage":"Was ist der Ko-Zyklus?","antwort":"Kontrollzyklus: Holz - Erde - Wasser - Feuer - Metall (physiologisch); rückläufiger Ko-Zyklus ist pathologisch"},
+{"kategorie":"5 Elemente","frage":"Ordne Organe den 5 Elementen zu (Zang/Fu)","antwort":"Holz: Leber/Gallenblase; Feuer: Herz/Dünndarm; Erde: Milz/Magen; Metall: Lunge/Dickdarm; Wasser: Niere/Blase"},
+{"kategorie":"5 Elemente","frage":"Welche Emotion gehört zu welchem Element?","antwort":"Holz: Wut; Feuer: Freude; Erde: Besorgnis/Sorge; Metall: Trauer; Wasser: Angst"},
+{"kategorie":"5 Elemente","frage":"Welches Klima gehört zu welchem Element?","antwort":"Holz: Wind; Feuer: Hitze; Erde: Feuchtigkeit; Metall: Trockenheit; Wasser: Kälte"},
+{"kategorie":"Organe/Meridiane","frage":"Nenne die 3 Umläufe der 12 Meridiane","antwort":"1. Umlauf: Lu-Di-Ma-MP; 2. Umlauf: He-Dü-Bl-Ni; 3. Umlauf: Pe-SJ-Gb-Le. Plus Sondermeridiane Du und Ren"},
+{"kategorie":"Organe/Meridiane","frage":"Was unterscheidet gekoppelte Meridiane von Achsen-Meridianen?","antwort":"Gekoppelt: 2 funktionell zusammenhängende Yin/Yang Organe, für innere Störungen (Organtherapie). Achsen: 2 Yang oder Yin Meridiane über analoge Körperbereiche, für äußere Störungen (myofasziale Therapie)"},
+{"kategorie":"Lungen-Meridian","frage":"Wo beginnt und endet der Lungen-Meridian?","antwort":"Beginn LU1 (Mu-Punkt, 1 Cun unter Clavicula), Ende LU11 (Jing-Punkt, radialer Nagelfalzwinkel Daumen)"},
+{"kategorie":"Lungen-Meridian","frage":"LU1 - Eigenschaften?","antwort":"Mittlerer Palast, Mu-Punkt, Lage 1 Cun caudal der Clavicula/6 Cun lateral, Indikation: Asthma, Bronchitis, Pneumonie, Brust-/Schulterschmerz, Cave: Pneumothorax, max. 0,5 Cun stechen","wichtig":true},
+{"kategorie":"Lungen-Meridian","frage":"LU5 - Eigenschaften?","antwort":"Teich der Ellenbeuge, Sedierungspunkt, sediert die Hausenergie der Lunge, Indikation: Lungen-/Hauterkrankungen","wichtig":true},
+{"kategorie":"Lungen-Meridian","frage":"LU6 - Eigenschaften?","antwort":"Große Öffnung, Xi-Punkt, sediert Yin und Yang ('Axt'), Indikation: akute Lungenerkrankungen (Asthma, Allergie, Bronchitis)"},
+{"kategorie":"Lungen-Meridian","frage":"LU7 - Eigenschaften?","antwort":"'Lie Que', 4-fach-Punkt: Areal-Fernpunkt Nacken, Meridian-Fernpunkt Lunge, Kardinalpunkt (schaltet Ren Mai ein), Luo-Punkt (stärkt Lungen-Yin auf Kosten Dickdarm)","wichtig":true},
+{"kategorie":"Lungen-Meridian","frage":"LU9 - Eigenschaften?","antwort":"3-fach-Punkt: Tonisierungspunkt (stärkt Hausenergie Lunge), Yuan-Punkt (Booster für Yin/Yang), Meisterpunkt für Gefäße","wichtig":true},
+{"kategorie":"Lungen-Meridian","frage":"LU11 - Eigenschaften?","antwort":"Jing-Punkt, radialer Nagelfalzwinkel, Mikroaderlass bei Yang-Fülle der Lunge, Indikation: Bronchitis, Reizhusten"},
+{"kategorie":"Punktkategorien","frage":"Was sind Mu-Punkte?","antwort":"Ahshi-Punkte der inneren Organe, liegen ventral, wirken verstärkt auf Yin, bei Organerkrankungen"},
+{"kategorie":"Punktkategorien","frage":"Was sind Shu-Punkte?","antwort":"Liegen alle dorsal auf dem Blasenmeridian, wirken verstärkt auf Yang, bei Organerkrankungen (Bsp: Shu der Lunge = Bl13)"},
+{"kategorie":"Punktkategorien","frage":"Was sind Xi-Punkte?","antwort":"Sedieren Yin und Yang ('spalten' die Energie), Anwendung bei akuten Energie-Exzessen/Notfall, kräftig sedierende Stichtechnik"},
+{"kategorie":"Punktkategorien","frage":"Was sind Luo- und Yuan-Punkte?","antwort":"Luo: tonisiert Hausenergie auf Kosten des gekoppelten Organs ('Saugpunkt'). Yuan: tonisiert Yin und Yang/Qi des Organs ('Boosterpunkt')"},
+{"kategorie":"Punktkategorien","frage":"Was sind Kardinalpunkte?","antwort":"Schalten Sondermeridiane ein. Beispiel: LU7 schaltet Ren ein, DÜ3 schaltet Du ein"},
+{"kategorie":"Punktkategorien","frage":"Was sind Meisterpunkte? Nenne Beispiele","antwort":"Wirken auf bestimmtes Gewebe. Le13 Yin-Organe, Ren12 Yang-Organe, Ren17 Atmungsorgan, Bl17 Blut, Gb39 Nerven/Knochenmark, Gb34 Muskel/Sehnen, Lu9 Gefäße, Bl11 Knochen"},
+{"kategorie":"Punktkategorien","frage":"Was sind Jing-Punkte?","antwort":"Endpunkte der Meridiane an den Akren, schnelle Wirkung auf Energie, tonisierend oder sedierend, z.B. Lu11 bluten lassen bei akutem Reizhusten"},
+{"kategorie":"Punktkategorien","frage":"Was sind symptomatische Punkte? Beispiele","antwort":"Wirken auf Symptome analog zu Medikamenten: Di4='Aspirin', Gb20=Kopfschmerz, Pe6='Vomex'"},
+{"kategorie":"Punktkategorien","frage":"Was sind Fernpunkte, Unterscheidung Meridian- vs. Arealfernpunkt?","antwort":"Meridian-Fernpunkte: bei Erkrankungen im Bereich des Meridianverlaufs. Areal-Fernpunkte: wirken auf Körperareale (z.B. Nacken=Lu7, Kopf/Gesicht=Di4, Thorax=Pe6, Abdomen=Ma36, Rücken=Bl60/40/37)"},
+{"kategorie":"Punkte finden","frage":"Wie viele Punkte auf wie vielen Meridianen gibt es klassisch?","antwort":"359 Punkte auf 12+2 Meridianen"},
+{"kategorie":"Punkte finden","frage":"Wie findet man Ahshi-Punkte?","antwort":"Patient zeigt schmerzhaften Bereich, klopfende Palpation aus 4 Richtungen, Drücken/Vibrieren zur Feinabstimmung, alle Punkte markieren"},
+{"kategorie":"Punkte finden","frage":"Was ist das Cun-Maß?","antwort":"Individuelles Körpermaß: 1 Daumenbreite = 1 Cun, Handbreite an den Fingern = 3 Cun; ab 4 Cun relativ zur Gesamtstrecke messen"},
+{"kategorie":"Punkte stimulieren","frage":"Unterschied Tonisieren vs. Sedieren (Reiztechnik)?","antwort":"Tonisieren: schwacher, langer Reiz, dünne Nadel, Liegezeit ≥20 Min, einatmen/verschließen, in Meridianrichtung stechen. Sedieren: kräftiger, kurzer Reiz, dickere Nadel, Liegezeit <20 Min, ausatmen/offen lassen, gegen Meridianrichtung stechen"},
+{"kategorie":"Punkte stimulieren","frage":"Was ist das Deqi-Gefühl?","antwort":"'Das Qi kommt an': Kribbeln, Druck, Wärme, Ausstrahlungsgefühl um die Nadel"},
+{"kategorie":"Punkte stimulieren","frage":"Nadelfarbcodes nach Durchmesser?","antwort":"Dünn: Blau 0,2x20mm. Mittel: Rot 0,20x25mm, Orange 0,25x25mm, Lila 0,25x40mm, Gelb 0,3x30mm. Dick: Rot 0,35x50mm, Schwarz 0,35x100mm"},
+{"kategorie":"Punkte stimulieren","frage":"Wann Moxibustion einsetzen?","antwort":"Tonisiert das Yang, wärmt bei Kälte-Erkrankungen; häufige Punkte: REHA-Set, Ni3, MP6, Du4"},
+{"kategorie":"Punkte stimulieren","frage":"Wann Elektroakupunktur einsetzen?","antwort":"Bei Yang-dominantem lokalem Schmerz / lokalen Hitzeproblemen (z.B. akute Gelenkentzündung), Niederfrequenz ca. 10 Hz"},
+{"kategorie":"Krankheitsentstehung","frage":"Was sind Bi-Syndrome?","antwort":"Stauung des Qi-Flusses vor allem in den Meridianen, Ursache meist Überlastung/Trauma, betrifft äußere Erkrankungen (Bewegungsapparat, Haut); akut=Fülle, chronisch=Leere; Therapie: Meridiantherapie"},
+{"kategorie":"Krankheitsentstehung","frage":"Nenne die äußeren pathogenen Faktoren mit Wirkung","antwort":"Wind (bewegend), Hitze (aufsteigend/ausbreitend/beschleunigend), Feuchtigkeit (stagnierend), Trockenheit (austrocknend/entzündend), Kälte (verlangsamend/zusammenziehend), Überlastung (schwächend)"},
+{"kategorie":"Krankheitsentstehung","frage":"Was sind die '4(+1) Types of Pain' und ihre Therapie?","antwort":"Hitze=brennend→Elektrostimulation; Feuchtigkeit=dumpf→Cups/Moxa; Trockenheit=Atrophie/Kontraktur→Blut/Yin stärken; Kälte=bohrend→Moxa; Wind=springend→Windelimination"},
+{"kategorie":"Diagnostik","frage":"Wie unterscheidet man äußere von innerer Erkrankung in der Anamnese?","antwort":"Trauma/ÄPF adäquat? Ja→Overuse/ÄPF→äußere Erkrankung. Nein→Organsyndrom→innere Erkrankung. Dazwischen: gemischte Erkrankung"},
+{"kategorie":"Diagnostik","frage":"Was ist Ba Gang?","antwort":"Die 8 diagnostischen Kriterien: Yin/Yang, Fülle/Leere, Hitze/Kälte, Außen/Innen - leiten Therapieprinzip (Sedieren/Tonisieren, Meridian- vs. Elementtherapie)"},
+{"kategorie":"Diagnostik","frage":"Worauf achtet man bei der Zungendiagnostik?","antwort":"Form der Zunge, Farbe des Zungenkörpers, Region der Organe, Belag (Dicke, Farbe, Feuchtigkeit). Merke: weißer Belag=Kälte, gelber Belag=Hitze. Normale Zunge: passt gut, rosa, dünner weißer Belag"},
+{"kategorie":"Praxis","frage":"Für welche Indikationen übernimmt die GKV (KV-Akupunktur) die Kosten?","antwort":"Chronischer Gonarthrose-Schmerz und chronischer Kreuzschmerz, jeweils ≥6 Monate Dauer"},
+{"kategorie":"Praxis","frage":"Wie oft/lange wird eine Akupunkturbehandlung typischerweise durchgeführt?","antwort":"20-30 Minuten pro Sitzung, 10 Sitzungen in ca. 6 Wochen, erste Besserung meist nach der 6. Sitzung, ggf. Verlängerung auf 15 Sitzungen"},
+{"kategorie":"Praxis","frage":"Welche Punkte sind bei Schwangerschaft zu meiden?","antwort":"Di4 ('Great Eliminator'), energetische Punkte am Unterschenkel, Punkte am Unterbauch über dem Uterus, keine tiefe/kräftige Stimulation an Blasenpunkten am Kreuzbein, Gb21"},
+{"kategorie":"Praxis","frage":"Welche Punkte gelten als 'gefährlich' bei zu tiefem Stich?","antwort":"Lu1, Ren17 (Thorax/Herz), Blasenpunkte über Thorax (Pneumothorax-Risiko), Pe6/Dü3 (Nervenreizung), Punkte am Auge (Hämatom), Gelenkpunkte bei Marcumar"},
+{"kategorie":"Praxis","frage":"Wie häufig sind schwere Nebenwirkungen der Akupunktur?","antwort":"Sehr selten: Risiko Pneumothorax 0,75 pro 1 Mio. Behandlungen; Akupunktur gehört zu den sichersten Therapieverfahren (>10 Mio. Behandlungen/Jahr)"}
+].map(f => ({...f, modul:"1"}));
+
+const FAKTEN_DICKDARM = [
+{"kategorie":"Stichtechnik","frage":"Wie hält man kurze bzw. lange Nadeln beim Einstich?","antwort":"Kurze (blaue) Nadeln am Griff halten; längere Nadeln an Griff und Schaft halten, Nadel dorthin ausrichten, wo sie gesetzt werden soll"},
+{"kategorie":"Stichtechnik","frage":"Wie sicher ist Akupunktur laut Witt et al. 2009?","antwort":"Prospektive Studie mit 229.230 Patienten: keine schwere Infektion bei ca. 10 Mio. Akupunkturbehandlungen/Jahr"},
+{"kategorie":"Stichtechnik","frage":"Wie geht man beim Einstich mit ängstlichen Patienten um?","antwort":"Sehen-Fühlen-Emotional entkoppeln: 'Einstich ist uninteressant, nicht das Gesicht verziehen, Sie können jederzeit Stopp sagen'; immer langsam einstechen; bei Ahshi-Punkten schmerzhaftes Gewebe erreichen und etwas zurückziehen"},
+{"kategorie":"Stichtechnik","frage":"Was spürt der Patient beim Einstich?","antwort":"Durch die Haut: spitz, brennend. Unter der Haut: dumpf, drückend oder keine Empfindung. Deqi: leichtes Druck-, Wärme-, Ausstrahlungsgefühl"},
+{"kategorie":"Cun-Maß","frage":"Wie viele Cun umfassen die wichtigsten Körperareale?","antwort":"Stirn: 6 Cun; Unterarm: 12 Cun; Oberarm: 9 Cun; Mamillenabstand: 8 Cun; Oberbauch (Xiphoid-Nabel): 8 Cun; Unterbauch (Symphyse-Nabel): 5 Cun; Oberschenkel: 19 Cun; Unterschenkel: 16 Cun"},
+{"kategorie":"Dickdarm-Meridian","frage":"Welchem Element und Umlauf gehört der Dickdarm-Meridian an?","antwort":"Yang-Meridian, Element Metall, 1. Umlauf (Lu-Di-Ma-MP), gekoppeltes Organ Lunge"},
+{"kategorie":"Dickdarm-Meridian","frage":"Wo beginnt und endet der Dickdarm-Meridian (äußerer Ast)?","antwort":"Beginn DI1 (radialer Nagelwinkel Zeigefinger), Verlauf über lateroventralen Unter-/Oberarm zu Hals und Gesicht (Gegenseite), Ende DI20 neben dem Nasenflügel. Innerer Ast entspringt im Nacken und verbindet Dickdarm und Lunge","wichtig":true},
+{"kategorie":"Dickdarm-Meridian","frage":"Welche Prüfungspunkte und wichtigen Punkte hat der Dickdarm-Meridian?","antwort":"Prüfungsrelevant: Di1, 4, 10, 11, 15, 20. Wichtige Punkte: Di2, 4, 5, 6, 10, 11, 14, 15, 18, 20"},
+{"kategorie":"Dickdarm-Meridian","frage":"Welche Energetik/Indikationen hat der Dickdarm-Meridian?","antwort":"Element Metall, gekoppelt mit Lunge, Gewebe Haut/Haare, Sinnesorgan Nase, Geschmack scharf, Emotion Trauer, Jahreszeit Herbst, Organuhr 5-7 Uhr, Meridianachse Magen; Indikationen: Epikondylitis, Rhinitis, Infekte, Fieber, Kopfschmerzen, Darm, Immunstimulation"},
+{"kategorie":"Dickdarm-Meridian","frage":"DI1 - Eigenschaften?","antwort":"'Shangyang', Jing-Punkt (Metall), Lage 0,1 Cun medial der radialen Nagelfalz, Indikation: Ausleiten pathogener Faktoren/Infekte, Stich 0,1 Cun evtl. bluten","wichtig":true},
+{"kategorie":"Dickdarm-Meridian","frage":"DI2, DI3 - Eigenschaften?","antwort":"DI2 'Erban': Sedierungspunkt, proximal Basis radial Dig.2, Stich 0,3 Cun, energetisch. DI3 'Sanjian': radial-proximal Grundgelenk Dig.2, lokal bei 'Maushand', Stich bis 1 Cun"},
+{"kategorie":"Dickdarm-Meridian","frage":"DI4 - Eigenschaften?","antwort":"'Hegu', Talverbindung, Lage höchster Punkt des M. adductor pollicis bei adduziertem Daumen, wichtigster Schmerzpunkt/Infekte/Ausleiten pathogener Faktoren, Stich 1-2 Cun mit kräftigem Deqi, Fernpunkt Meridian + Arealfernpunkt Gesicht + Yuan-Punkt; meistgestochener Akupunkturpunkt überhaupt","wichtig":true},
+{"kategorie":"Dickdarm-Meridian","frage":"DI5, DI6 - Eigenschaften?","antwort":"DI5 'Yangxi': Tabatiere, lokal/Augenfernpunkt, Stich 0,5 Cun. DI6 'Pianli': 3 Cun proximal von Di5, energetisch/Metall/Lunge, Luo-Punkt, Stich 0,5 Cun mit kräftigem Deqi"},
+{"kategorie":"Dickdarm-Meridian","frage":"DI10, DI11 - Eigenschaften?","antwort":"DI10 'Shousanli': 2 Cun distal von Di11, lokal bei Armproblemen/Tennisarm/Lähmung, Stich 1 Cun. DI11 'Quchi': Ende Ellenbeugefalte bei 90° gebeugtem Ellenbogen, Tonisierungspunkt, transformiert Hitze, Abwehrschwäche/Infektanfälligkeit/Fieber, Stich 1-2 Cun","wichtig":true},
+{"kategorie":"Dickdarm-Meridian","frage":"DI14, DI15 - Eigenschaften?","antwort":"DI14 'Binao': Schnittpunkt Deltoidrand, lokal Schulter/Arm, Stich 1-2 Cun ventral am Humerus vorbei. DI15 'Jianyu': unter ventralem Acromionwinkel ('Schulterauge'), lokal Schulter, Stich 0,5-1 Cun. DI14+15 bilden mit SJ13+14 das 'Schulterquartett'","wichtig":true},
+{"kategorie":"Dickdarm-Meridian","frage":"DI18, DI20 - Eigenschaften?","antwort":"DI18 'Futu': 3 Cun lateral des Schildknorpels, lokal bei Heiserkeit/Husten/Struma, Achtung Gefäße. DI20 'Yingxiang': Unterkante Nasenflügel an Nasolabialfalte, Rhinitis/Erkältung/Trigeminusneuralgie/Zahnschmerz, Stich 0,5 Cun","wichtig":true},
+{"kategorie":"Dickdarm-Meridian","frage":"Was ist Yin Tang?","antwort":"Extrapunkt außerhalb eines Meridians, zwischen den Augenbrauen oberhalb der Nasenwurzel, Indikation Augen/Nase/Heuschnupfen/Kopfschmerz, Stichrichtung von cranial tangential zur Nasenwurzel bis 1 Cun ('anwulsten'); zusammen mit DI20 = 'Magisches Dreieck'"},
+{"kategorie":"Dickdarm-Meridian","frage":"Fasse die Punktkategorien des Dickdarm-Meridians tabellarisch zusammen","antwort":"Jing: Di1; Meridian-FP: Di4 (Areal-FP: Gesicht/Kopf); Tonisierung: Di11; Sedierung: Di2; Xi: Di7; Luo: Di6; Yuan: Di4; Kardinalpunkt: -; Mu: Ma25; Shu: Bl25; Meisterpunkt: -"},
+{"kategorie":"Punktkategorien","frage":"Was ist ein Ahshi-Punkt, Nahpunkt und Fernpunkt (Definition)?","antwort":"Ahshi-Punkt: schmerzhafter/mechanosensibler Punkt, oft kein klassischer Akupunkturpunkt. Nahpunkt: Akupunkturpunkt in der Nähe des Ahshi-Punkts. Fernpunkt: entfernt liegender Punkt auf dem Meridian oder der Meridianachse"},
+{"kategorie":"Praxisfall Tennisarm","frage":"Welche Punkte werden beim Tennisarm eingesetzt?","antwort":"Ahshi + Di11 (Nahpunkte: Di10), Fernpunkt SJ5, symptomatischer Punkt Di4 bei Schmerzen, Meisterpunkt Gb34 für Muskel/Sehnen"},
+{"kategorie":"Praxisfall Rhinitis","frage":"Wie ist die Punktauswahl bei Rhinitis/Allergie aufgebaut (TCM: Wind-Hitze, Wei-Qi-Mangel)?","antwort":"Äußere Störung (Nase Yang-dominant): Nahpunkte 'Nasendreieck' Ex1, Di20, Bl2, ExHN8; Windelimination Gb20; Fernpunkt Di4. Symptomatischer Punkt MP10 (antiallergisch), evtl. Di11 (Tonisierung, stärkt Abwehrschicht). Innere Störung Lunge: Mu-Punkt Ren17 (evtl. Ren22), Optionen Lu1, Lu7 (FP), Lu6 (Xi, bei Fülle), Lu5 (Sedierung, bei viel Sekret), Lu11 (Mikroaderlass bei Asthma), Lu9 (Tonisierung bei Mangel). Bei Augenbeteiligung: FP Le3, SP Le2, Xi Le6. Bei Daueranspannung: Reha-Set ('KO')"},
+{"kategorie":"Krankheitsentstehung","frage":"Wie verteilt sich die Punktauswahl bei äußeren Erkrankungen zwischen akut und chronisch?","antwort":"Akut: Ahshi +, Nah ++, Fern +++, Achsen ++++, Meister +. Chronisch: Ahshi ++++, Nah ++++, Fern ++, Achsen +, Meister + (mehr lokale/nahe Punkte im chronischen Stadium, mehr Fern-/Achsenpunkte im akuten Stadium)"},
+{"kategorie":"Praxis","frage":"Was ist der typische Ablauf einer Akupunkturbehandlung?","antwort":"1. Diagnostik (chinesisch + westlich), 2. Therapieplan (CM-Diagnose Yin/Yang, Ba Gang, Punktauswahl/-stimulation), 3. Häufigkeit (20-30 Min/Sitzung, 10 Sitzungen in ca. 6 Wochen, erste Besserung nach der 6. Sitzung, ggf. Verlängerung auf 15), 4. Prognose (3 Monate Nachheilung abwarten, Therapie 1x/Jahr wiederholen, OP vermeiden/verzögern)"}
+].map(f => ({...f, modul:"1b"}));
+
+const FAKTEN_MODUL2 = [
+{"kategorie": "Lungen-Syndrome", "frage": "Funktion und Leitsymptome der Lunge (TCM)?", "antwort": "Funktion: reguliert Qi und Wei-Qi (Abwehr), Poren, befeuchtet Haut, Schleimhäute, Haare, Nase. Leitsymptome: Qi-Mangel, Dyspnoe, Infekte"},
+{"kategorie": "Lungen-Syndrome", "frage": "Lungen Qi-Schwäche, Wind-Kälte, Wind-Hitze - Symptome und Therapiepunkte?", "antwort": "Qi-Schwäche: spontanes Schwitzen tags, infektanfällig - Lu9, Di11, Bl13, Ma36, Du14, Ren17, Reha-Set, Moxa. Wind-Kälte: zusätzlich Kältegefühl, Nase zu, Erkältungsbeginn ohne Fieber, Kopf-/Gliederschmerzen (mit Fieber Übergang zur Wind-Hitze) - Lu5/6, Di4, Bl12 sedieren, Ma40. Wind-Hitze: zusätzlich Husten, Halsschmerz, Tonsillitis, Hitze, Kopf-/Gliederschmerzen - Lu11 bluten lassen, Lu6, Di4, Bl12, Gb20; bei Allergie: Di4, Nasendreieck, Gb20, MP10. Ernährung: Honig, Birnen, Mandeln, Ingwer, Knoblauch, Zwiebeln, Vitamin C zur Immunstärkung"},
+{"kategorie": "Axomera", "frage": "Axomera Lu-Di-Meridian: Indikationen erster Umlauf?", "antwort": "Allergie (Ahshi-Punkte u.a. Yintang, Bl2, Di20, Gb1), Trigeminusneuralgie, ventraler Schulterschmerz mit Tendinitis von Supraspinatus-/Subscapularis-/Bizepssehne, Rhizarthrose, Styloiditis radii, Overuse 'Maushand'; Stich exakt an den Schmerzpunkt, wenige mm zurückziehen, 30 Min Stimulation, 1-6 Behandlungen 1-2x/Woche"},
+{"kategorie": "Axomera", "frage": "Axomera Ma-Mp-Meridian: Indikationen erster Umlauf?", "antwort": "Ventraler Hüftschmerz bei Koxarthrose mit Reizung des N. femoralis, Muskelfaserriss, Knieschmerz bei Gonarthrose/Lig.-patellae-Tendinitis, Sprunggelenksschmerz, Vorfußpolyneuropathie; gleiches Vorgehen: exakt an den Schmerzpunkt, wenige mm zurückziehen, 30 Min Stimulation, 1-6 Behandlungen 1-2x/Woche"},
+{"kategorie": "Magen-Meridian", "frage": "Element, Umlauf und Charakter des Magen-Meridians?", "antwort": "Yang-Meridian, Element Erde, 1. Umlauf (Lu-Di-Ma-Mp), gekoppeltes Organ Milz-Pankreas, Meridianachse Dickdarm, Organuhr 7-9 Uhr"},
+{"kategorie": "Magen-Meridian", "frage": "Wo beginnt und endet der Magen-Meridian?", "antwort": "Äußerer Ast: Beginn Ma1 (Orbitahöhle, Mitte unterer Orbitarand), Verlauf über Hals, Thorax über die Mamillen, Abdomen 2 Cun lateral der Mittellinie, Leiste, ventraler Oberschenkel, ventrolateraler Unterschenkel, dorsaler Fuß, Ende Ma45 (2. Zehe, lateraler Nagelwinkel). Innerer Ast: Abzweigung bei Ma12 über der Clavicula durch Thorax zu Magen und Milz, Vereinigung mit äußerem Meridian in der Inguinalregion. Indikationsfeld: Augenerkrankungen, Kopfschmerz, abdominelle Erkrankungen, Bewegungsapparat Hüfte/Bein/Fuß"},
+{"kategorie": "Magen-Meridian", "frage": "Ma1 - Eigenschaften?", "antwort": "'Chengqi' (Mittlerer Palast), Lage Mitte des unteren Orbitarandes unter dem Bulbus, Indikation: lokal, alle Augenerkrankungen, Stich bis 0,5 Cun am Orbitaboden entlang senkrecht; Achtung: in ca. 5-7 cm Tiefe liegt eine Augenvene, retrobulbäre Blutung mit Erblindungsgefahr"},
+{"kategorie": "Magen-Meridian", "frage": "Ma2-Ma8 (Kopfpunkte) - Eigenschaften?", "antwort": "Ma2: über Foramen infraorbitale. Ma3: senkrecht unter Ma2, Höhe Nasenflügel. Ma4: senkrecht unter Ma3, Höhe Mundwinkel. Ma5: Winkel des Masseteransatzes an der Mandibula. Ma6: höchster Punkt des Masseters. Ma7: unter dem Os zygomaticum. Ma8: 4,5 Cun lateral der Mittellinie, 3 Cun über der Augenbraue. Alle lokal; Indikation: Trigeminusneuralgie, Zahnschmerz, Kopfschmerz, Masseterdystonie, Herpes labialis, Fazialisparese, Augenerkrankungen, TMJ (Kiefergelenk)"},
+{"kategorie": "Magen-Meridian", "frage": "Ma12 und Ma17 - Eigenschaften?", "antwort": "Ma12 'Quepen' (Leeres Becken): Mammillarlinie, Fossa supraclavicularis, Thoraxschmerz, Lungen- und Magenerkrankungen, Stich 0,5-1 Cun, lokal/Verbindung zum inneren Meridian. Ma17 'Ruzhong' (Brustmitte): Mamille, dient nur der anatomischen Orientierung (nicht genadelt)"},
+{"kategorie": "Magen-Meridian", "frage": "Ma21 und Ma25 - Eigenschaften?", "antwort": "Ma21 'Liangmen' (Balkentor): 2 Cun paramedian, 4 Cun über dem Nabel (Höhe Ren12), Übelkeit, Erbrechen, Gastritis, Yin-Mangel, Stich 1-2 Cun oft kombiniert mit Ren12, Mu-Punkt des Magens (japanisch). Ma25 'Tianshu' (Himmlischer Angelpunkt): 2 Cun lateral der Mittellinie, Höhe Nabel, Gastritis, Ulcus, Reizdarm, Obstipation, Diarrhoe, Stich 1-2 Cun, Mu-Punkt Dickdarm"},
+{"kategorie": "Magen-Meridian", "frage": "Ma29 und Ma30 - Eigenschaften?", "antwort": "Ma29 'Guilai' (Rückkehr): 2 Cun lateral der Mittellinie, 1 Cun über der Symphyse, lokal Unterbauchbeschwerden (urogenital, Zystitis, Dysmenorrhoe, Amenorrhoe, Infertilität, Impotenz), Stich 1-2 Cun. Ma30 'Qichong' (Stürmendes Qi): 1 Cun unter Ma29 auf dem Knochen, wie Ma29 aber stärker bei Infertilität/Impotenz, auch bei Kaiserschnittnarbe, Stich 1-2 Cun"},
+{"kategorie": "Magen-Meridian", "frage": "Ma31 und Ma32 - Eigenschaften?", "antwort": "Ma31 'Bi Guan' (Schenkel-Angelpunkt): Kreuzung Spina iliaca anterior superior (Patellaaußenkante) mit Oberkante Symphyse, wichtiger Lokalpunkt bei Hüfterkrankung mit Leistenschmerz (Coxarthrose, Periarthritis coxae, Hüftdysplasie, radikulärer Schmerz), Stich 1-3 Cun. Ma32 'Fu Tu' (Versteckter Hase): auf Linie Ma31-Patella-Außenrand, 6 Cun über Oberkante Patella, Oberschenkelschmerz bei Coxarthrose, Lähmung, Atrophie, radikulärer Schmerz L2-L4, Stich 1-2 Cun"},
+{"kategorie": "Magen-Meridian", "frage": "Ma34 und Ma35 - Eigenschaften ('Kniequartett')?", "antwort": "Ma34 'Lianqiu' (Hügelrücken): Außenrand Patella, 2 Cun über Oberkante, lokal bei allen Knieerkrankungen, fortgeleiteter Schmerz aus Hüfte/LWS, Xi-Punkt (akute Magenerkrankungen, Mastitis), Stich 1-2 Cun. Ma35 'Dubi' (Kalbsnase, 'laterales Knieauge'): laterale Vertiefung neben Lig. patellae, alle Knieerkrankungen, Stich 0,5-1 Cun. 'Kniequartett': Ma34+35 plus MP10 und Ex32 (mediales Knieauge)"},
+{"kategorie": "Magen-Meridian", "frage": "Ma36 - Eigenschaften?", "antwort": "'Zusanli' (Drei Meilen am Bein), Lage 3 Cun unter Ma35, 1 Querfinger lateral der Tibiavorderkante auf Höhe Beginn Tuberositas tibiae; Indikation: Knie-/Unterschenkelerkrankungen, Lähmung am Bein, alle Magen-Darm-Erkrankungen, psychische/physische Schwäche; Teil des Reha-Sets (Ma36=Yang, MP6=Yin, Ren6=Meer der Energie, Merksatz '6x6=36'); Stich 1-2 Cun; wichtigster Tonisierungspunkt des Magens, Fernpunkt mittleres Abdomen, Erdpunkt des Erdelementes (Eigenelementpunkt); Zitat: 'Ist die Erde gesund, kann jede Krankheit geheilt werden' (Qi Bo und Hippokrates)"},
+{"kategorie": "Magen-Meridian", "frage": "Ma37 und Ma38 - Eigenschaften?", "antwort": "Ma37 'Shangjuxu' (Obere große Leere): 6 Cun unter Ma35, 1 Querfinger lateral der Tibiakante, Diarrhoe, Stich 1 Cun, unterer Seepunkt des Dickdarms, kühlt Hitze und beseitigt Feuchtigkeit. Ma38 'Tiaokou' (Schmale Öffnung): Mitte Unterschenkel, 8 Cun unter Ma35, Schultererkrankungen/Mobilisationspunkt, Stich 1-2 Cun kräftige Stimulation; wichtiger Punkt zur Schultermobilisation: 1-2 Min stimulieren und Schulter bewegen lassen, wirkt anhaltend bei muskulärer/reflektorischer Schultersteife, analgetisch bei chronischen Kapselerkrankungen"},
+{"kategorie": "Magen-Meridian", "frage": "Ma39 und Ma40 - Eigenschaften (Feuchtigkeit/Schleim)?", "antwort": "Ma39 'Xiajuxu' (Untere große Leere): 9 Cun unter Ma35, lokal, Diarrhoe, Stich 1 Cun, unterer Seepunkt des Dünndarms, kühlt Hitze und beseitigt Feuchtigkeit. Ma40 'Fenglong' (Aufblühend): 8 Cun unter Ma35, 2 Querfinger lateral der Tibiakante (oder 1 Cun lateral Ma38), zu viel Schleim (chron. Nasennebenhöhlenentzündung, Bronchitis, Colitis, Kopfschmerzen, Konzentrationsstörungen), Stich 1 Cun, Luo-Punkt, beseitigt Schleim"},
+{"kategorie": "Magen-Meridian", "frage": "Ma41 und Ma42 - Eigenschaften?", "antwort": "Ma41 'Jiexi' (Tibiamulde): Mitte OSG zwischen Sehnen M. ext. digitorum longus und ext. hallucis longus, Sprunggelenkerkrankungen, Distorsion, Arthrose, Schwellung, Yang-Schwäche des Magens, Stich max. 1 Cun, Tonisierungspunkt. Ma42 'Chongyang' (Ansturm des Yang): proximal der Basis MFK 2+3, Schmerzen Mittelfuß, Ganglion, chronische Arthritis, Tendinitis, Stich 0,5 Cun, Yuan-Punkt"},
+{"kategorie": "Magen-Meridian", "frage": "Ma43, Ma44, Ma45 - Eigenschaften?", "antwort": "Ma43 'Xiangu' (Versunkenes Tal): Fußrücken zwischen MFK 2+3, distal der Basis, ca. 1 Cun proximal von Ma44, Stich 0,5 Cun. Ma44 'Neiting' (Innenhof): 0,5 Cun proximal der Schwimmhautfalte zwischen MFK 2+3, Schmerzen Kopf/Gesicht/Abdomen/Fuß, Fernpunkt Kopf/Gesicht, analgetischer Punkt des Beines. Ma45 'Lidui' (Starke Öffnung): lateraler Nagelwinkel 2. Zehe, Yang-Exzess des Magens, Ulcus, Gastritis, Stich 0,3 Cun evtl. bluten lassen, Sedierungspunkt/Jing-Punkt"},
+{"kategorie": "Magen-Meridian", "frage": "Fasse die Punktkategorien des Magen-Meridians zusammen", "antwort": "Jing: Ma45; Meridian-FP: Ma44/36; Areal-FP oberes Abdomen: Ma36; Tonisierung: Ma41/36; Sedierung: Ma45; Xi: Ma34; Luo: Ma40; Yuan: Ma42; Shu: Bl21; Mu: Ren12. Prüfung: 1, 2, 6, 8, 25, 34, 35, 36, 37, 38, 40, 44. Wichtige Punkte: Ma1-8, 12, 21, 25, 29, 30, 31, 32, 34-41, 44-45"},
+{"kategorie": "Milzpankreas-Syndrome", "frage": "Funktion und Leitsymptome der Milz-Pankreas (TCM)?", "antwort": "Funktion: Extraktion von Nahrungs-Qi, Bildung/Bereitstellung/Transport von Qi in Organe und Muskulatur, Fleischversorger. Leitsymptome: müde trotz Schlaf, Darmgeräusche, Verdauungsstörungen, postprandial schwerer Bauch, weicher Stuhl, Winde, Süßhunger, Blässe, Bindegewebsschwäche, Ödeme"},
+{"kategorie": "Milzpankreas-Syndrome", "frage": "Milz-Pankreas Qi-Schwäche, Yang-Schwäche, Feuchtigkeit - Symptome und Therapiepunkte?", "antwort": "Qi-Schwäche: Leitsymptome - MP6, Ma36, Ren6 (Reha-Set). Yang-Schwäche: zusätzlich Kältegefühl, kalte Hände/Füße - MP6, Ma36, Ren6 plus Moxa; allgemeine Yang-Schwäche zusätzlich Dü3 plus Du4/9/14, MP1. Feuchtigkeit: zusätzlich Schwellungen der Gelenke, Ganglien, teigige Haut, Myogelosen, Tendovaginitiden - MP6, Ma36, Ren6 plus MP9, Ma40 (Anti-Feuchtigkeit/Schleim-Set). Ernährung: keine kalten/rohen/fettigen Speisen, kein raffinierter Zucker, bevorzugt warme gekochte leicht verdauliche Kost. Yuan: MP3, Mu: Le13, Shu: Bl20"},
+{"kategorie": "Milz-Pankreas-Meridian", "frage": "Element, Umlauf und Charakter des Milz-Pankreas-Meridians?", "antwort": "Yin-Meridian, Element Erde, 1. Umlauf (Lu-Di-Ma-Mp), gekoppeltes Organ Magen, Meridianachse Lunge, Organuhr 9-11 Uhr"},
+{"kategorie": "Milz-Pankreas-Meridian", "frage": "Wo beginnt und endet der Milz-Pankreas-Meridian?", "antwort": "Äußerer Ast: Beginn MP1 (medialer Nagelfalz Großzehe), Verlauf medialer Fußrand, Unter- und Oberschenkel, Ende MP21 (6. ICR mittlere Axillarlinie). Innerer Ast: zweigt am Abdomen ab, zu Milz, Magen und Herz. Indikationsfeld: Yin-Schwäche, Verdauungsstörung, Ödeme, Unterbauch, Bewegungsapparat"},
+{"kategorie": "Milz-Pankreas-Meridian", "frage": "MP1, MP2, MP3 - Eigenschaften?", "antwort": "MP1 'Yinbai' (Verborgenes Weiß): Großzehe, medialer Nagelfalz, Yang-Schwäche der Milz, Ödeme, kalte Extremitäten, Bindegewebsschwäche, tonisierend, Jing-Punkt (Yang tonisierend, Holz). MP2 'Dadu' (Große Stadt): distal vom Großzehengrundgelenk, 'Hautgrenze rot-weiß', lokal Bursitis bei Hallux valgus, selten tonisierend, Stich 0,3 Cun, tonisiert MP, Feuer. MP3 'Taibai' (Höchstes Weiß): proximal vom Großzehengrundgelenk, lokal Bursitis, Diarrhoe, Stich 0,3-1 Cun, Yuan-Punkt/Erde"},
+{"kategorie": "Milz-Pankreas-Meridian", "frage": "MP4, MP5, MP6 - Eigenschaften?", "antwort": "MP4 'Gongsun' (Gelber Kaiser): distal Basis Metatarsale 1, lokal, Yin tonisierend bei Magen-/Verdauungsproblemen, gynäkologische Erkrankungen, Stich 0,3 Cun, Luo-Punkt/Kardinalpunkt Chong Mai. MP5 'Shangqiu' (Hügel Shang): Schnittpunkt ventrale/kaudale Tangente am Innenknöchel, Magen-Darm-Erkrankungen, bluten lassen bei Hitze im OSG, Stich 0,5 Cun, Sedierungspunkt/Metall. MP6 'Sanyinjiao' (Kreuzung der drei Yin): 3 Cun proximal des Innenknöchels, stärkster Yin-Tonisierer, Urogenital, Geburt, Allergie, Stich 1-2 Cun, Meridianfernpunkt/Arealfernpunkt Unterbauch"},
+{"kategorie": "Milz-Pankreas-Meridian", "frage": "MP8, MP9, MP10 - Eigenschaften?", "antwort": "MP8 'Diji' (Kraft der Erde): medialer Unterschenkel, 3 Cun unter MP9 bzw. unter Tibiakopfkante, Energieexzess MP, Dysmenorrhoe, Stich 1-2 Cun, Xi-Punkt. MP9 'Yinlingquan' (Quelle am Yin-Hügel): direkt unter Tibiakopfkante, lokal entwässernd, Stich 1-2 Cun, Wasserpunkt; MP9+Ma40 = Anti-Feuchte-Set. MP10 'Xuehai' (Meer des Blutes): 2 Cun oberhalb des oberen medialen Patellawinkels (analog Ma34 lateral), antiallergisch, Immunstimulation, Stich 1-2 Cun, 'kühlt das Blut'"},
+{"kategorie": "Milz-Pankreas-Meridian", "frage": "MP15 und MP21 - Eigenschaften?", "antwort": "MP15 'Daheng' (Große Horizontale): 4 Cun lateral des Nabels, abdominelle Erkrankungen (vergleiche Ma25). MP21 'Dabao' (Großes Bündel): mittlere Axillarlinie, 6. ICR, oberer Luo-Punkt, lokal Thorax-Schmerzen, Lungenerkrankungen (z.B. Asthma), Achtung Pneumothorax"},
+{"kategorie": "Milz-Pankreas-Meridian", "frage": "Fasse die Punktkategorien des Milz-Pankreas-Meridians zusammen", "antwort": "Jing: MP1; Meridian-FP: MP6; Areal-FP Unterbauch: MP6; Tonisierung: MP2; Sedierung: MP5; Xi: MP8; Luo: MP4/21; Yuan: MP3; Kardinalpunkt: MP4 (Chong Mai); Mu: Le13; Shu: Bl20. Prüfung: 1, 3, 4, 6, 9, 10, 21. Wichtige Punkte: MP1-6, 8-10, 21"},
+{"kategorie": "Ren Mai Meridian", "frage": "Was ist der Ren Mai Meridian (Synonym, Indikationsfeld, Energetik)?", "antwort": "Synonym Konzeptionsgefäß; Indikationen: Urogenitaltrakt, abdominelle Erkrankungen, Erkrankungen des Thorax, Zystitis, Gastritis, Bronchitis; Mu-Punkte auf dem Ren Mai für Blase, Dünndarm, Sanjiao, Magen, Herz, Perikard; Energetik: Yin-Mangel (tonisierende Technik), Yin-Fülle (sedierende Technik), Yang-Leere (Moxa). Prüfung: Ren1, 3, 4, 5, 6, 12, 17, 24. Wichtige Punkte: Ren3, 6, 12, 17, 23"},
+{"kategorie": "Ren Mai Meridian", "frage": "Ren1 und Ren2 - Eigenschaften?", "antwort": "Ren1 'Hui Yin' (Treffpunkt des Yin): Mitte des Dammes, Hämorrhoiden, Pruritus, Inkontinenz, anorektale Erkrankungen, Narbenschmerzen, Stich bis 0,7 Cun senkrecht. Ren2 'Qugu' (Gebogener Knochen): Medianlinie über Symphysenoberkante, Narben, urogenitale Erkrankungen, chronisch rezidivierende Zystitis, Narbenentstörung, Stich bis 1,5 Cun senkrecht-schräg nach kranial; Lokalpunkt bei Kaiserschnittnarben"},
+{"kategorie": "Ren Mai Meridian", "frage": "Ren3 und Ren4 - Eigenschaften?", "antwort": "Ren3 'Zhongji' (Tor der Mitte): 1 Cun über Symphysenoberkante, Narben, urogenitale Erkrankungen, chron. rezidivierende Zystitis, Stich bis 1,5 Cun senkrecht, Mu-Punkt der Blase. Ren4 'Guanyuan' (Paß zum Ursprung): 2 Cun über Symphysenoberkante, Narben, gynäkologische Erkrankungen, Verwachsungen, Unterbauchschmerzen, Stich bis 1,5 Cun senkrecht, Mu-Punkt des Dünndarms"},
+{"kategorie": "Ren Mai Meridian", "frage": "Ren5 - Eigenschaften?", "antwort": "'Shimen' (Steinernes Tor), Lage 3 Cun über Symphysenoberkante, Indikation: Narben, Amenorrhoe, Schmerzen, Durchfall, Stich bis 0,8 Cun senkrecht, Mu-Punkt Sanjiao"},
+{"kategorie": "Ren Mai Meridian", "frage": "Ren6 - Eigenschaften (Reha-Set)?", "antwort": "'Qihai' (Meer der Energie), Lage 1,5 Cun unter dem Bauchnabel, Indikation: Antriebsschwäche, Rehabilitation, Erschöpfung, Kälteempfindlichkeit, Dysmenorrhoe, Obstipation, Diarrhoe, Stich bis 1,2 Cun senkrecht, Yin- und Yang-Tonisierer; Reha-Set: Ren6 + Ma36 + MP6 - 'Ist die Mitte gesund, kann jede Krankheit geheilt werden'"},
+{"kategorie": "Ren Mai Meridian", "frage": "Ren8 und Ren9 - Eigenschaften?", "antwort": "Ren8 'Shenque' (Mitte des Nabels): Mitte des Nabels, Yang-Mangel der Milz, Durchfall, Kälteempfindlichkeit, Abgeschlagenheit, keine Nadelung, nur Moxa. Ren9 'Shuifen' (Wasserverteilung): 1 Cun oberhalb des Bauchnabels, Diarrhoe, Aszites, Ödeme, Stich bis 1 Cun senkrecht, beseitigt Wasseransammlungen und Feuchtigkeit"},
+{"kategorie": "Ren Mai Meridian", "frage": "Ren12 und Ren14 - Eigenschaften (Fu und Zhang)?", "antwort": "Ren12 'Zhongwan' (Mitte des Magens): 4 Cun über dem Nabel, Gastritis, Sodbrennen, Erbrechen (sedieren), Yin-Mangel des Magens (bei Qi-Mangel Moxibustion), Stich bis 1,5 Cun senkrecht, Mu-Punkt Magen und Meisterpunkt aller Fu-Organe. Ren14 'Juque' (Großer Palast): 6 Cun über dem Nabel, Tachykardie, Palpitationen, Unruhe, Schwindel, Schlafstörungen, Konzentrationsstörungen, Vergesslichkeit, Leere-Hitze, Stich bis 0,5 Cun senkrecht, Mu-Punkt Herz. Vergleich: Le13 ist Mu-Punkt der Milz und Meisterpunkt aller Zang-Organe"},
+{"kategorie": "Ren Mai Meridian", "frage": "Ren17 und Ren22 - Eigenschaften?", "antwort": "Ren17 'Danzhong' (Vorhof der Brust): zwischen den Brustwarzen, Asthma, Bronchitis, Infekte, Dyspnoe, Unruhe, Palpitationen, Tachykardie, Schlafstörungen, Konzentrationsstörungen, Stich 0,5 Cun tangential nach unten, Mu-Punkt Perikard und Meisterpunkt Respirationsorgane, Cave Foramen. Ren22 'Tiantu' (Himmelspfad): Zentrum der Fossa suprasternalis, Heiserkeit, Pharyngitis, Tracheitis, Schluckbeschwerden, Asthma, Dyspnoe, Stich bis 1 Cun senkrecht parallel zum Sternum"},
+{"kategorie": "Ren Mai Meridian", "frage": "Ren23 und Ren24 - Eigenschaften?", "antwort": "Ren23 'Lianquan' (Quelle in den Engen): Grübchen am oberen Rand des Zungenbeins, Heiserkeit, Schluckbeschwerden, (motorische) Aphasien, unkontrollierbares Speicheln, Aphten, Stich 0,3-1,5 Cun tangential nach oben. Ren24 'Chengjiang' (Behältnis für Flüssigkeiten): zwischen Lippe und Unterkiefer, Zahnfleisch- und Zahnerkrankungen, Fazialisparese, Speichelfluss, Stich 0,3 Cun senkrecht; Akupressur bei Würgereiz (Laryngoskopie)"},
+{"kategorie": "Ren Mai Meridian", "frage": "Welche Organe haben ihren Mu-Punkt auf dem Ren Mai?", "antwort": "Auf dem Ren Mai liegen: Ren17 Mu-Punkt Perikard, Ren14 Mu-Punkt Herz, Ren12 Mu-Punkt Magen (klassisch), Ren5 Mu-Punkt Sanjiao, Ren4 Mu-Punkt Dünndarm, Ren3 Mu-Punkt Blase; außerhalb des Ren Mai liegen die Mu-Punkte Lu1 (Lunge), Le13 (Milz), Gb24 (Leber), Gb25 (Niere), Ma25/Ma21 (Dickdarm/Magen japanisch)"}
+].map(f => ({...f, modul:"2"}));
+
+const FAKTEN_MODUL3 = [
+{"kategorie": "Herz-Syndrome", "frage": "Funktion und Leitsymptome des Herzens (TCM)?", "antwort": "Funktion: Intellekt, Herz-Kreislauf, Shen, Schlaf, Zunge, Sprache. Leitsymptome: Konzentrationsstörung, Schlechtschlaf, Palpitationen, funktionelle Herzbeschwerden, kalte Hände, Gedächtnisschwäche"},
+{"kategorie": "Herz-Syndrome", "frage": "Herz Qi-Schwäche, Yang-Schwäche, Blut-Mangel, Yin-Mangel - Symptome und Therapiepunkte?", "antwort": "Qi-Schwäche: Belastungsdyspnoe, müde - He5(7), Dü3, Bl15, Ren17, Bl17, Reha-Set. Yang-Schwäche: zusätzlich Kälte, geistige Trägheit - He3, Dü3, Bl15, Moxa. Blut-Mangel: Fadenriss/Schreckhaftigkeit, vergesslich, blass - He7, He5, Pe6, Ren2/4/6/14/15, Bl17/20. Yin-Mangel: unruhiger Geist/Schlaf, Hitze plus Leere-Hitze (Hitze der 5 Flächen) - He5, He7, Ni7, Ren14, Pe6. Ernährung: Hafer, Hirse, rote Datteln, Goji-Beeren, Linsen, Walnüsse"},
+{"kategorie": "Herz-Meridian", "frage": "Element, Umlauf und Charakter des Herz-Meridians?", "antwort": "Yin-Meridian, Element Feuer, 2. Umlauf (He-Dü-Bl-Ni), gekoppeltes Organ Dünndarm, Meridianachse Niere, Organuhr 11-13 Uhr"},
+{"kategorie": "Herz-Meridian", "frage": "Wo beginnt und endet der Herz-Meridian, wie verläuft der innere Ast?", "antwort": "Äußerer Ast: Beginn He1 (Axilla), Verlauf beugeseitig über Ober- und Unterarm, Ende He9 (5. Finger, Nagelfalz radial). Innerer Verlauf: von der Axilla zum Herzen, von dort zu Dünndarm und Auge. Indikationsfeld: Meridianbezogen Hand-/Ellenbogengelenk, energetisch Herzkreislauf, psychische Erkrankungen, Schlafstörungen"},
+{"kategorie": "Herz-Meridian", "frage": "He1 und He3 - Eigenschaften?", "antwort": "He1 'Jiquan' (Äußerste Quelle): Axilla, medial der A. axillaris in Abduktion, Indikation lokal/Schweißdrüsenabszess, Stich 0,5 Cun. He3 'Shaohai' (Kleines Meer): Mulde radial vom Epikondylus ulnaris, klärt den Shen, Stich 0,5 Cun, Wasserpunkt, tonisiert He-Yang, 'Punkt der Lebensfreude'"},
+{"kategorie": "Herz-Meridian", "frage": "He7 - Eigenschaften?", "antwort": "'Shenmen' (Tor der Götter), Lage radial vom M. flexor carpi ulnaris in der Handgelenksbeugefalte, proximal des Os pisiforme; Indikation: lokal CTS, Tendovaginitis, Styloiditis, Prellungen; energetisch Anspannung, Suchterkrankungen, Entzug, Schlaflosigkeit, Nervosität, Prüfungsangst, Angina pectoris, Tachykardie; Stich 0,5 Cun von lateral oder volar; Meridian-Fernpunkt, Yuan-Punkt, Sedierungspunkt, Erde"},
+{"kategorie": "Herz-Meridian", "frage": "He4, He5, He6 - Eigenschaften?", "antwort": "He4 'Lingdao': 1,5 Cun proximal von He7, lokal, Stich 0,5 Cun. He5 'Tongli': 1 Cun proximal von He7, Aphasie, rauhe Stimme, Aphonie, Tachykardie, Schlafstörungen, 'Lampenfieber', Luo-Punkt (Yin stärkend). He6 'Yinxi': 0,5 Cun proximal von He7, funktionelle Herzbeschwerden, Angina pectoris, Tachykardie, Rastlosigkeit, Xi-Punkt. He3 bis He7 liegen radial der Beugesehne des M. flexor carpi ulnaris"},
+{"kategorie": "Herz-Meridian", "frage": "He8 und He9 - Eigenschaften?", "antwort": "He8 'Shaofu' (Kleine Residenz): zwischen Metacarpale 4/5, bei Faustschluss an Fingerspitze Dig. 5, Indikation M. Raynaud, M. Dupuytren, heiße Handflächen, Handschweiß, Stich 0,5 Cun, Feuerpunkt. He9 'Shaochong' (Wenig Energieimpuls): radialer Nagelwinkel Dig. 5, Palpitation, Kollaps, HRST, Unruhe, Angst, Schwindel, Stich 0,3 Cun, Tonisierungspunkt/Holz; He9-8 Akupressur im Meridianverlauf"},
+{"kategorie": "Herz-Meridian", "frage": "Fasse die Punktkategorien des Herz-Meridians zusammen", "antwort": "Jing: He9; Meridian-FP: He7; Tonisierung: He9; Sedierung: He7; Xi: He6; Luo: He5; Yuan: He7; Mu: Ren14; Shu: Bl15. Prüfung: 1, 3, 7, 9. Wichtige Punkte: He1, 3, 5, 6, 7, 8, 9"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Element, Umlauf und Charakter des Dünndarm-Meridians?", "antwort": "Yang-Meridian, Element Feuer, 2. Umlauf (He-Dü-Bl-Ni), gekoppeltes Organ Herz, Meridianachse Blase, Organuhr 13-15 Uhr"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Wo beginnt und endet der Dünndarm-Meridian?", "antwort": "Äußerer Ast: Beginn Dü1 (ulnarer Nagelfalz kleiner Finger), Verlauf Arm dorsolateral/ulnar, Schulterblatt, HWS, Kieferwinkel, Jochbein, Tragus, Ende Dü19 (vor dem Tragus). Innerer Verlauf: von der Schulter zum Herzen, Magen und Dünndarm. Indikationsfeld: Bewegungsapparat, Hand, Ellenbogen, Schulter- und Nackenbeschwerden, Ohr"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Dü1 und Dü3 - Eigenschaften?", "antwort": "Dü1 'Shaoze' (Wasseransammlung): laterale Nagelfalz Kleinfinger, lokal, Yang sedieren z.B. bei Kopfschmerz/Fieber, Stich 1 Fen, Jing-Well. Dü3 'Houxi' (Hinterer Gebirgsbach): ulnarer Rand der Handquerfalte, proximal Köpfchen MCP5, Torticollis, HWS, Tinnitus, Kopfschmerz, Schwerhörigkeit, Stich 0,5 Cun, Meridianfernpunkt/Tonisierungspunkt/Kardinalpunkt Du Mai, orthograd stechen, stimulieren bei Torticollis, Cave Nervenreizung"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Dü4, Dü5, Dü6 - Eigenschaften?", "antwort": "Dü4 'Wangu' (Handgelenkknochen): zwischen Basis MCP und Os triquetrum, lokal, Ulcus duodeni, Yang im Dünndarm, Stich senkrecht 3 Fen, Yuan-Punkt. Dü5 'Yanggu' (Tal des Yang): zwischen Os triquetrum und Styloid, lokal, Stich senkrecht 3 Fen, Feuerpunkt. Dü6 'Yanglao' (Pflege des Alters): Mulde radial vom Styloid in Supination, akute Nacken-/Schulterschmerzen, Stich senkrecht bis 0,5 Cun, Xi-Punkt"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Dü7 und Dü8 - Eigenschaften?", "antwort": "Dü7 'Zhizheng' (Stützendes Glied): 5 Cun proximal vom Handgelenk, volar der Ulna, BWS/LWS, Ischialgien, Stich bis 1 Cun senkrecht, Luo-Punkt; One-Point bei Ischialgie im Blasenmeridianbereich (S1). Dü8 'Xiaohai' (Kleines Meer des Dünndarms): zwischen Epikondylus ulnaris und Olecranon, Yang-Fülle (z.B. Ulcus duodeni), Stich 0,5 Cun tangential (bei Yang-Schmerzen gegen den Verlauf), Sedierungspunkt, Cave Reizung N. ulnaris"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Dü9, Dü10, Dü11 - Eigenschaften?", "antwort": "Dü9 'Jianzhen' (Geradheit der Schulter): 1 Cun über dorsaler Axillarfalte, dorsaler Schulterschmerz, Stich 1-1,5 Cun. Dü10 'Naoshu' (Shu-Punkt zum Oberarmmuskel): kaudal des Akromionpols, dorsaler Schulterschmerz (Adhäsive Kapsulitis, PHS, Impingement, Omarthrose), Stich 1-1,5 Cun, Meridianfernpunkt/Tonisierungspunkt/Kardinalpunkt Du Mai. Dü11 'Tianzong' (Himmlische Ahnen): Zentrum Fossa infraspinata, häufiger Triggerpunkt (1/3 unter Spina, 2/3 über unterem Angulus), Stich 1 Cun; Merkhilfe: 'Dünndarm schreibt man mit N'"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Dü12 und Dü13 - Eigenschaften?", "antwort": "Dü12 'Bingfeng' (Windfang): senkrecht über Dü11 in Fossa supraspinata, Schulterschmerz, Supraspinatussyndrom, Stich 0,5-0,7 Cun senkrecht, Kreuzungsregion Gb/Di/SJ/Dü, Windelimination, Moxa, Cave Foramen supraspinatae. Dü13 'Quyuan' (Gebogene Mauer): Ansatz M. levator scapulae, HWS-Nacken, Stich bis 1 Cun schräg, häufiger Triggerpunkt; Dü11-15 sind Lokalpunkte für HWS und Schulter-Nacken-Bereich"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Dü14 und Dü15 - Eigenschaften?", "antwort": "Dü14 'Jianwaishu' (Transport-Shu für äußere Schulter): 3 Cun lateral BWK1 Unterkante, HWS-Nacken, Stich 0,7 Cun schräg. Dü15 'Jianzhongshu' (Transport-Shu für innere Schulter): 2 Cun lateral HWK7 Unterkante, HWS/Nacken, Stich bis 1 Cun schräg"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Dü17 - Eigenschaften?", "antwort": "'Tianrong' (Antlitz des Himmels), Lage hinter Unterkieferwinkel vor M. sternocleidomastoideus, Indikation: Dysarthrie, Globusgefühle, Unterkiefer, Trigeminus, Störfeld Tonsille/TE, Stich 0,8 Cun schräg, Cave V. jugularis und A. carotis"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Dü18 und Dü19 - Eigenschaften?", "antwort": "Dü18 'Quanliao' (Jochbeinknochenspalte): Schnittpunkt lat. Augenwinkel/Jochbeinunterkante, Zahnschmerzen, Trigeminus, Kopfschmerzen, Sinusitis maxillaris, Stich 0,5 Cun senkrecht. Dü19 'Tinggong' (Palast des Hörens): bei leicht geöffnetem Mund vor dem Tragus in einer Rinne, Kiefergelenk, Ohr, Schwerhörigkeit, Tinnitus, Stich bis 1 Cun senkrecht; Gb2-Dü19-SJ21 liegen auf einer vertikalen Linie ('3 auf einen Streich')"},
+{"kategorie": "Dünndarm-Meridian", "frage": "Fasse die Punktkategorien des Dünndarm-Meridians zusammen", "antwort": "Jing: Dü1; Meridian-FP: Dü3, 6; Tonisierung: Dü3; Sedierung: Dü8; Xi: Dü6; Luo: Dü7; Yuan: Dü4; Kardinalpunkt: Dü3; Mu: Ren4; Shu: Bl27. Prüfung: Dü1, 3, 6, 9, 10, 11, 18, 19. Wichtige Punkte: Dü3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19"},
+{"kategorie": "Axomera", "frage": "Axomera He-Dü-Meridian: Indikationen zweiter Umlauf?", "antwort": "Cervicobrachialgie mit/ohne Radikulopathie bei Vorfall oder Foramenstenose, neurosensibles M.-scalenus-Syndrom, dorsaler Schulterschmerz, Epicondylitis medialis, CRPS Typ 1 (M. Sudeck der Hand); Stich exakt an den Schmerzpunkt, wenige mm zurückziehen, 30 Min Stimulation, 1-6 Behandlungen 1-2x/Woche"},
+{"kategorie": "Axomera", "frage": "Axomera Bl-Ni-Meridian: Indikationen zweiter Umlauf?", "antwort": "Migräne, Clusterkopfschmerz, Occipitalisneuralgie, BWS-/LWS-/Piriformis-Syndrom, Hamstring-Muskelfaserriss, Fersenschmerz, S1-(Pseudo)radikulärer Schmerz mit/ohne Bandscheibenvorfall; gleiches Vorgehen: exakt an den Schmerzpunkt, wenige mm zurückziehen, 30 Min Stimulation, 1-6 Behandlungen 1-2x/Woche"},
+{"kategorie": "Blasen-Meridian", "frage": "Element, Umlauf und Charakter des Blasen-Meridians?", "antwort": "Yang-Meridian, Element Wasser, 2. Umlauf (He-Dü-Bl-Ni), gekoppeltes Organ Niere, Meridianachse Dünndarm, Organuhr 15-17 Uhr"},
+{"kategorie": "Blasen-Meridian", "frage": "Wo beginnt und endet der Blasen-Meridian?", "antwort": "Äußerer Ast: Beginn Bl1 (medialer Augenwinkel), Verlauf Stirn, Kopf, dorsal an Nacken, Rücken und Bein zur 5. Zehe (zwei Meridianäste ab Bl10 Hinterkopf bis Bl40 Poplitea), Ende Bl67 (5. Zehe, laterale Nagelfalz). Innerer Verlauf: im Lumbalbereich zur Niere und Blase. Indikationsfeld: Auge, Kopfschmerz, HWS-BWS-LWS-Beschwerden, dorsaler Beinschmerz, Knie, Sprunggelenk; energetisch Gynäkologie, Blasenprobleme"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl1, Bl2, Bl3 - Eigenschaften (wirken alle lokal)?", "antwort": "Bl1 'Jingming' (Strahlende Augen): 0,1 Cun mediokranial des inneren Augenwinkels, Augenerkrankungen, Stich 0,3 Cun tangential. Bl2 'Zanzhu' (Bambus sammeln): mediales Augenbrauenende, Kopfschmerzen, Sinusitis frontalis, Fazialisparese, Trigeminusneuralgie, Stich 0,3 Cun tangential. Bl3 'Meichong' (Augenbrauenpassage): 0,5 Cun innerhalb der Haarlinie über Bl2, Kopfschmerzen, Sinusitis, Stich 0,5 Cun tangential"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl4-8 und Bl9 - Eigenschaften?", "antwort": "Bl4-8: 1,5 Cun paramedian bis zum Vertex, Abstände von der Haarlinie 0,5/1/2,5/4/5,5 Cun, Kopfschmerzen lokal, Stich schräg tangential bis 0,5 Cun. Bl9 'Yuzhen' (Jadekissen): 1,3 Cun paramedian an Oberkante Protuberantia occipitalis externa, Occipitalisneuralgie, Hinterkopfschmerz, Neuraltherapie, Stich schräg tangential bis 0,5 Cun"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl10 - Eigenschaften?", "antwort": "'Tianzhu' (Himmelssäule), Lage 1,3 Cun lateral der Protuberantia occipitalis, Trapeziuswulst; Indikation: lokale Beschwerden, HWS, Kopfschmerzen, besonders 'Blasenkopfschmerz'; Stich senkrecht 1 Cun; wichtiger Triggerpunkt"},
+{"kategorie": "Blasen-Meridian", "frage": "Allgemeines zu Bl11-30 (Rücken-Shu-Reihe)?", "antwort": "Lage: jeweils 1,5 Cun paramedian, Unterkante Dornfortsatz; Stich je nach Muskel-/Fettschicht bis 0,5-3 Cun tief, leicht medial; Cave: keine Nadelung tief schräg nach außen (Pneumothorax). Hinweise: Blasenpunkte gibt es an allen Wirbelkörpern außer BWK8; nicht alle Blasenpunkte sind Shu-Punkte; westliche Analogie: Head'sche Zonen, segmentreflektorischer Komplex; Korrespondenz mit Schröpfzonen/Massagepunkten vieler Kulturen"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl11, Bl12, Bl13 - Eigenschaften?", "antwort": "Bl11 'Dazhu' (Großes Weberschiffchen): BWK1, vertreibt Wind, klärt Hitze, Meisterpunkt für Knochen. Bl12 'Fengmen' (Pforte des Windes): BWK2, HWS/BWS, Infekte, Kreuzungspunkt Du Mai, vertreibt Wind und andere pathogene Faktoren, Moxa. Bl13 'Feishu': BWK3, BWS, Infekte, Bronchitis, Pneumonie, tonisiert bei Lungen-Yang/Qi-Mangel, Shu-Punkt Lunge"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl14, Bl15, Bl16 - Eigenschaften?", "antwort": "Bl14 'Jueyinshu' (Transportpunkt zum Yin): BWK4, HRST, funktionelle Herzbeschwerden, reguliert/entspannt Geist und Thorax, Shu-Punkt Perikard. Bl15 'Xinshu' (Transportpunkt zum Herzen): BWK5, Angina pectoris, Palpitationen, HRST, Schlafstörungen, Nachtschweiß, Shu-Punkt Herz. Hinweis: alle Shu-Punkte sprechen das Yang an"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl17 und Bl18 - Eigenschaften?", "antwort": "Bl17 'Geshu' (Transportpunkt zum Zwerchfell): BWK7, Singultus, Parese des Zwerchfells, Blutmangel, bewegt und tonisiert Blut, Shu-Punkt Zwerchfell/Meisterpunkt Blut. Bl18 'Ganshu' (Transportpunkt zur Leber): BWK9, Flankenschmerz, Yang-Mangel der Leber, Müdigkeit, Schlafstörungen, psychovegetative Labilität, Shu-Punkt Leber"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl19, Bl20, Bl21 - Eigenschaften?", "antwort": "Bl19 'Danshu' (Transportpunkt zur Gallenblase): BWK10, mangelnde Entschlusskraft, Cholezystitis, Hepatitis, Gastritis, Shu-Punkt Gallenblase. Bl20 'Pishu' (Transportpunkt zur Milz): BWK11, leicht erschöpfbar, Qi-Mangel, Diarrhoe, Meteorismus, Maldigestion, Shu-Punkt Milz/Pankreas. Bl21 'Weishu' (Transportpunkt zum Magen): BWK12, Gastritis, Ulcus, Maldigestion, Shu-Punkt Magen"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl22 und Bl23 - Eigenschaften?", "antwort": "Bl22 'Sanjiaoshu' (Transportpunkt zum Sanjiao): LWK1, Meteorismus, Nahrungsstau, Ödeme, Shu-Punkt Sanjiao. Bl23 'Shenshu' (Transportpunkt zur Niere): LWK2, Fertilitätsstörungen, erektile Dysfunktion, Angststörungen, Prostatitis, Nephritis, Dysmenorrhoe, Amenorrhoe, schwache Knie, Shu-Punkt Niere, stärkt das Nieren-Yang"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl24, Bl25, Bl26 - Eigenschaften?", "antwort": "Bl24 'Qihaishu' (Transportpunkt zum Meer der Energie): LWK3, Dysmenorrhoe. Bl25 'Dachangshu' (Transportpunkt zum Dickdarm): LWK4, LWS-Syndrom, Rückenbeinschmerz, Spinalstenose, Diarrhoe, Obstipation, Colitis, Shu-Punkt Dickdarm. Bl26 'Guanyuanshu': LWK5, LWS-Syndrom, Inkontinenz, stärkt Urogenitaltrakt; Hinweis: kein Shu-Punkt"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl27, Bl28, Bl29, Bl30 - Eigenschaften?", "antwort": "Bl27 'Xiaochangshu': Sakralöffnung 1, Unterbauch, Diarrhoe, Obstipation, Dysmenorrhoe, HWI, Enuresis, Dysurie, Inkontinenz, Shu-Punkt Dünndarm. Bl28 'Pangguanshu': Sakralöffnung 2, Prostatitis, HWI, Enuresis, Dysurie, Inkontinenz, Harnverhalt, reguliert Blase/Urogenitaltrakt, Shu-Punkt Blase. Bl29 'Zhonglüshu': Sakralöffnung 3, lokal, Stich 0,5-1 Cun. Bl30 'Baihuanshu': Sakralöffnung 4, Hämorrhoiden, Rektuminkontinenz, Stich 0,5-1 Cun"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl31-34 ('Liao-Punkte' in den Sakralöffnungen)?", "antwort": "Bl31 Shangliao (Sakralöffnung1), Bl32 Ciliao (Sakralöffnung2), Bl33 Zhongliao (Sakralöffnung3), Bl34 Xialiao (Sakralöffnung4); Stich senkrecht 0,7-1,5 Cun; Indikation LWS, ISG, 'Schwäche des kleinen Beckens', Dysmenorrhoe, urogenitales System, Wehenschwäche; keine kräftige Stimulation in der Schwangerschaft, Elektrostimulation zur Geburtsanalgesie möglich"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl35, Bl36, Bl37 - Eigenschaften?", "antwort": "Bl35 'Huiyang': 0,5 Cun lateral des kaudalen Steißbeinendes, Coccygodynie, Blockierung, Rektum, Hämorrhoiden, Stich 0,8 Cun. Bl36 'Chengfu': Mitte der Glutealquerfalte, Ischialgie, Hüfte, Stich 1-3 Cun. Bl37 'Yinmen': 6 Cun unter Bl36 im Meridianverlauf, Ischialgie, Hüfte, Muskelatrophie, Kontraktur, Stich 1-2 Cun, Meridianfernpunkt"},
+{"kategorie": "Blasen-Meridian", "frage": "Lateraler Ast Bl41-44 und Bl53-54?", "antwort": "Bl41-44: 3 Cun paramedian, Schnittpunkt Unterkante Dornfortsätze, alle mit psychischer Wirkung, unterstützen Shu-Punkte, Stich 0,3-0,5 Cun leicht medial in die Muskulatur; Bl43 'Gaohuangshu' und Bl44 'Shentang' tonisieren Lunge/Herz/Niere/Milz, spirituell, BWS-Schmerz ausstrahlend in Thorax/Herz. Bl53 'Baohuang' (3 Cun lat. 2. Sakralwirbel) und Bl54 'Zhibian' (3 Cun lat. Rima ani, bis Periost, bis 10 cm tief) bei Gesäßschmerz/Ischialgie/ISG"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl40, Bl57, Bl58 - Eigenschaften?", "antwort": "Bl40 'Weizhong' (Mitten in der Biegung): Mitte der Kniequerfalte zwischen M. biceps femoris und semitendinosus, WS, Hüfte, Paresen, Atrophie, Knie (Bakerzyste), Sonnenstich, Ekzeme, Stich senkr. 0,5-1,5 Cun, Meridian-/Arealfernpunkt Rücken, Erde, tonisiert das Bl-Yin (Ischialgie). Bl57 'Chengshan': 8 Cun unter Bl40, Wade, Krämpfe, Kontrakturen, Ischialgie, Hämorrhoiden, Prolaps, Stich senkrecht bis 1 Cun. Bl58 'Feiyang': 7 Cun über Bl60, LWS, Ischialgie, Paresen, Hämorrhoiden, Kopfschmerzen, Stich senkr. bis 2 Cun, Luo-Punkt"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl59, Bl60, Bl61 - Eigenschaften?", "antwort": "Bl59 'Fuyang': 3 Cun über Bl60, Ischialgie, OSG, Ödem am Malleolus lateralis, Stich 0,5-1 Cun. Bl60 'Kunlun': zwischen Malleolus lateralis und Achillessehne, LWS, HWS, Ischialgie, OSG, Achillodynie, Kopfschmerzen, Wehenförderung, Stich 0,5-1 Cun, distaler Meridianfernpunkt. Bl61 'Pucan': 1,5 Cun unter Bl60 auf Calcaneusmulde, lokal, Stich 0,5 Cun"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl62, Bl63, Bl64 - Eigenschaften?", "antwort": "Bl62 'Shenmai': Mulde unter Malleolus lateralis, OSG, Schwindel, Schlaflosigkeit, beruhigt den Shen, Kardinalpunkt Yang-Qiao-Mai (vgl. He7 Shenmen). Bl63 'Jinmen': zwischen Calcaneus und Cuboid, sediert Yin und Yang, Nierenkolik, Blasenkrämpfe, Sphinkterspasmus bei Blasenkatheter, Xi-Punkt. Bl64 'Jinggu': distal der Basis 5. Metatarsale, LWS, HWS, Kopfschmerzen, entfernt pathogene Faktoren, klärt den Geist, Yuan-Punkt"},
+{"kategorie": "Blasen-Meridian", "frage": "Bl65, Bl66, Bl67 - Eigenschaften?", "antwort": "Bl65 'Shugu': proximal Köpfchen Os metatarsale 5 lateral, Yang-Blasen-Kopfschmerzen (Augenwinkel), Yang-Zustände, Sedierungspunkt. Bl66 'Zutonggu': distal der Basis der 5. Zehe lateral, Nackensteife, Nasenbluten, Kopfschmerzen, Hauselement-Punkt. Bl67 'Zhiyin': laterale Nagelfalz, Kopfschmerzen, Augenerkrankungen, Sinusitis, Plazentalösung, Wehenschwäche, Tonisierungspunkt; Moxa bei Steißlage"},
+{"kategorie": "Blasen-Meridian", "frage": "Wie lauten die wichtigsten Shu-Mu-Punkt-Paare?", "antwort": "Bl13/BWK3 Lunge-Shu ↔ Lu1 (Mu); Bl14/BWK4 Perikard-Shu ↔ Ren17; Bl15/BWK5 Herz-Shu ↔ Ren14; Bl17/BWK7 Zwerchfell-Shu; Bl18/BWK9 Leber-Shu ↔ Le14; Bl19/BWK10 Gallenblasen-Shu ↔ Gb24; Bl20/BWK11 Milz-Shu ↔ Le13; Bl21/BWK12 Magen-Shu ↔ Ma25; Bl22/LWK1 Sanjiao-Shu ↔ Ren5; Bl23/LWK2 Nieren-Shu ↔ Gb25; Bl25/LWK4 Dickdarm-Shu ↔ Ma25; Bl27/S1 Dünndarm-Shu ↔ Ren4; Bl28/S2 Blasen-Shu ↔ Ren3"},
+{"kategorie": "Blasen-Meridian", "frage": "Fasse die Punktkategorien des Blasen-Meridians zusammen", "antwort": "Jing: Bl67; Meridian-FP: Bl37/40/60; Areal-FP Rücken: Bl40; Tonisierung: Bl67; Luo-Punkt: Bl58; Xi: Bl63; Sedierung: Bl65; Yuan-Punkt: Bl64; Kardinal (Yang Qiao): Bl62; Mu: Ren3; Shu-Punkt: Bl28; Meister: Bl11/17. Prüfung: Bl1, 2, 10, 11, 13, 15, 18, 20, 21, 23, 27, 28, 30, 32, 40, 43, 60, 62, 67. Wichtige Punkte: Bl1, 2, 3, 10, 11-35, 36, 40, 54, 57, 58, 60, 62, 63, 64, 65, 66, 67"},
+{"kategorie": "Nieren-Syndrome", "frage": "Funktion und Leitsymptome der Niere (TCM)?", "antwort": "Funktion: Speicher von Lebensenergie/Essenz, Wachstum, Knochen, urogenitales System, Ohr. Leitsymptome: Probleme der Knochen, Arthrose, Osteoporose, degenerativer Kreuzschmerz, höheres Alter, traumatisierende Lebensereignisse, Operationen, Ängstlichkeit, Vergesslichkeit, Ohrprobleme, urogenitale Probleme, unruhiger Schlaf"},
+{"kategorie": "Nieren-Syndrome", "frage": "Nieren Yin-Schwäche, Yang-Schwäche, Yang+Yin-Schwäche - Symptome und Therapiepunkte?", "antwort": "Yin-Schwäche: zusätzlich heiße Füße, Restless Legs, Hitzewallungen, Nachtschweiß, Schlaflosigkeit, taube Extremitäten, Gedächtnisstörung - Ni7, Ni10, alternativ Ni3 plus Gb25. Yang-Schwäche: zusätzlich kalte Füße, Enuresis, Inkontinenz, Kältegefühl - Ni3, Bl23, Du4 Moxa. Yang+Yin-Schwäche: Zeichen beider plus allgemeiner Qi-Mangel - MP6, Ma36, Ren6; alternierend Yin tonisieren mit Lu7 + Ren3/6/12, Yang tonisieren mit Dü3 + Du4/9/14. Ernährung: keine Exzesse, Knochenbrühe, Austern, Muscheln, Petersilie. Yuan: Ni3, Mu: Gb25, Shu: Bl23"},
+{"kategorie": "Nieren-Meridian", "frage": "Element, Umlauf und Charakter des Nieren-Meridians?", "antwort": "Yin-Meridian, Element Wasser, 2. Umlauf (He-Dü-Bl-Ni), gekoppeltes Organ Blase, Meridianachse Herz, Organuhr 17-19 Uhr"},
+{"kategorie": "Nieren-Meridian", "frage": "Wo beginnt und endet der Nieren-Meridian?", "antwort": "Äußerer Ast: Beginn Ni1 (Vorderfuß plantar), Verlauf Malleolus medialis, Beininnenseite, Abdomen, Thorax, Ende Ni27 (Sternoclaviculargelenk lateral). Innerer Ast: ab Unterbauch zur Wirbelsäule, Niere, Lunge, Leber, Rachen, Zungenwurzel. Indikationsfeld: Meridianbezogen Sprunggelenk/Knie/LWS-Syndrom; energetisch Knochenprobleme, Kälte-Störungen, Yin-/Yang-Schwäche, Alterung"},
+{"kategorie": "Nieren-Meridian", "frage": "Ni1 und Ni2 - Eigenschaften?", "antwort": "Ni1 'Yongquan' (Sprudelnde Quelle): Fußsohle zwischen 2./3. Metatarsophalangealgelenk, Stärkung Nieren-Yang mit Moxa, Akupressur bei Kollaps, Stich bis 0,5 Cun senkrecht, Sedierungspunkt. Ni2 'Rangu' (Tal der Bewährung): frontoplantare Mulde am Os naviculare, lokal"},
+{"kategorie": "Nieren-Meridian", "frage": "Ni3 und Ni4 - Eigenschaften?", "antwort": "Ni3 'Taixi' (Bachanfang): zwischen prominentester Erhebung des Malleolus medialis und Achillessehne, lokal Achillodynie/OSG, energetisch LWS, Knie, Knochen, Schwerhörigkeit, Tinnitus, Infertilität, Impotenz, Angststörungen, Stich 0,5-1 Cun senkrecht (Reizung N. tibialis!), Meridianfernpunkt/Yuan-Punkt; Ni3+Bl23 bei Ni-Yang-Mangel. Ni4 'Dazhong' (Großer Becher): dorsokaudal von Ni3 am Achillessehnenansatz, Fersenschmerz, als Luo-Punkt bei chronischer Zystitis/Erschöpfung, Stich senkrecht 0,4 Cun"},
+{"kategorie": "Nieren-Meridian", "frage": "Ni5 und Ni6 - Eigenschaften?", "antwort": "Ni5 'Shuiquan' (Wasserquelle): 1 Cun unter Ni3, Nierenkolik, akute Urogenitalerkrankungen, Dysmenorrhoe, Prolaps, Stich senkrecht bis 0,5 Cun, Xi-Punkt mit sedierender Technik. Ni6 'Zhaohai' (Leuchten zum Meer): Softspot unter Malleolus medialis (1 Cun unter Spitze), Dysmenorrhoe, Juckreiz, klimakterische Beschwerden, Stich senkrecht bis 0,5 Cun, Kardinalpunkt Yin-Qiao-Mai, allgemeiner Tonisierungspunkt für das Yin"},
+{"kategorie": "Nieren-Meridian", "frage": "Ni7 und Ni10 - Eigenschaften?", "antwort": "Ni7 'Fulio' (Wiederhergestelltes Fließen): 2 Cun über Ni3 ventral der Achillessehne, Ni-Yin-Mangel, LWS-Syndrom mit Nachtschweiß, Harnverhalt, Stich senkrecht bis 1 Cun, Tonisierungspunkt. Ni10 'Yingu' (Yintal): zwischen Sehnen M. semimembranosus/semitendinosus, Ende der Beugefalte bei 90° Kniebeugung, Ni-Yin-Mangel, Knie, Impotenz, Stich senkrecht bis 1 Cun, Wasser-Hauselementpunkt (vgl. Le8 bei maximaler Kniebeugung)"},
+{"kategorie": "Nieren-Meridian", "frage": "Ni11-27 - Eigenschaften (bei innerer Störung mit Yin-Schwäche)?", "antwort": "Ni11-21: 0,5 Cun parallel zum Ren-Meridian, cunweise aufwärts ab Symphyse (Nabelhöhe = Ni16), lokal, Stich senkrecht bis 1 Cun. Ni16: 0,5 Cun lateral des Nabels, Störfeld Nabel, Stich senkrecht bis 0,5 Cun. Ni21-27: 2 Cun paramedian bis Grübchen unter Sternoclaviculargelenk (Ni27), lokal, Stich senkrecht bis 0,5 Cun, Cave Pneumothorax; vergleiche Mu-Punkte"},
+{"kategorie": "Nieren-Meridian", "frage": "Fasse die Punktkategorien des Nieren-Meridians zusammen", "antwort": "Jing: Ni1; Meridian-FP: Ni3; Tonisierung: Ni7; Sedierung: Ni1; Xi: Ni5; Luo: Ni4; Yuan: Ni3; Kardinalpunkt: Ni6; Mu: Gb25; Shu: Bl23. Prüfung: 1, 3, 6, 7, 21. Wichtige Punkte: 1, 3, 4, 5, 6, 7, 10"},
+{"kategorie": "Du Mai Meridian", "frage": "Was ist der Du Mai Meridian (Synonym, Charakter, Verlauf)?", "antwort": "Synonym Lenkergefäß, Yang-Meridian; Beginn zwischen Anus und Steißbein (Du1), Verlauf dorsal über Medianlinie und Dornfortsätze nach kranial über den Schädel zum Gaumen, Ende am Frenulum (Du26). Prüfung: Du4, 8, 14, 15, 16, 20, 26. Wichtige Punkte: Du4, 14, 16, 20, 24, 26"},
+{"kategorie": "Du Mai Meridian", "frage": "Indikationsfeld des Du Mai Meridians?", "antwort": "Meridianbezogen: Coccygodynie, ISG, LWS, BWS, HWS, Zephalgien. Energetisch: stärkt und steuert das Yang; Indikationen bei Yang-Mangel, Fieber, Infekte, Fertilitätsstörungen, Urogenitaltrakt, Notfallmedizin"},
+{"kategorie": "Du Mai Meridian", "frage": "Du1 und Du2 - Eigenschaften?", "antwort": "Du1 'Chang Qiang' (Lang und stark): zwischen Anus und Spitze des Os coccygis, Hämorrhoiden, Pruritus, Inkontinenz, anorektale Erkrankungen, Stich bis 0,5 Cun senkrecht. Du2 'Yao Shu' (Zustimmungspunkt der Lumbalregion): zwischen Os coccygis und Os sacrum, Mitte des Hiatus sacralis, Steißbeinschmerz, Sakralregion, anorektale Erkrankung, LWS-Schmerz, Stich bis 1 Cun senkrecht-schräg nach kranial, Moxa"},
+{"kategorie": "Du Mai Meridian", "frage": "Du3 und Du4 - Eigenschaften?", "antwort": "Du3 'YaoYang Guan' (Yang-Paßtor der Lende): unterhalb Dornfortsatz L4, Lumbosakralregion, gynäkologische Erkrankungen, Stich bis 0,5 Cun senkrecht. Du4 'Mingmen' (Lebenstor): zwischen L2 und L3, urogenitale Erkrankungen, Fertilitätsstörungen, Amenorrhoe, Schwäche der Lumbalregion, Tinnitus, tonisiert das Yuan-Qi/Ni-Yang, Stich bis 1 Cun leicht nach kranial; wichtig: Ressourcen schonen, nicht zu oft nadeln und nicht sedieren"},
+{"kategorie": "Du Mai Meridian", "frage": "Du8 - Eigenschaften?", "antwort": "'Jinsuo' (Sehnenspannung), Lage unterhalb Dornfortsatz Th9, Indikation: lokal, beruhigt Leber-Wind, bei Verspannungen und Zorn, Stich bis 0,5-1 Cun senkrecht"},
+{"kategorie": "Du Mai Meridian", "frage": "Du14 und Du15 - Eigenschaften?", "antwort": "Du14 'Dazui' (Großer Wirbel): unterhalb C7, Infekte, Fiebersenkung, HWS-Syndrom, Zephalgien, Immunmodulation, energetisch bei Wei-Qi-Mangel tonisieren (Moxa) oder sedieren um Hitze auszuleiten, Stich bis 1,5 Cun schräg nach kranial. Du15 'Yamen' (Tor des Schweigens): zwischen HWK1/2 (0,5 Cun kranial des Haaransatzes), Nackensteifigkeit, HWS, Stich max. 0,5 Cun senkrecht, Cave nicht zu tief/nicht nach oben nadeln"},
+{"kategorie": "Du Mai Meridian", "frage": "Du16 und Du20 - Eigenschaften?", "antwort": "Du16 'Fengfu' (Palast des Windes): unterhalb Protuberantia occipitalis (1 Cun über Haaransatz), Kopfschmerz, HWS, Winderkrankung, neurologische Erkrankungen (TIA, Z.n. Apoplex, Aphasie), Stich 0,8 Cun senkrecht, Cave nicht schräg aufwärts stechen. Du20 'Baihui' (Treffpunkt der Meridiane): 5 Cun dorsal der Haaransatzlinie bzw. Verlängerung der Ohrachse nach kranial, Kopfschmerzen, Anspannung, Vergesslichkeit, Hämorrhoiden, Prüfungsangst, Entzug, Yang-Mangel, Stich bis 0,5 Cun schräg (Sedierung nach hinten, Tonisierung nach vorne stechen); Beruhigung/Angstlösung zu Behandlungsbeginn"},
+{"kategorie": "Du Mai Meridian", "frage": "Du25 und Du26 - Eigenschaften?", "antwort": "Du25 'Suliao' (Weißknochenloch): Nasenspitze, Nasenbluten, lokal, Stich 1 Fen senkrecht. Du26 'Renzong' (Wassergraben): unterhalb der Nase, Übergang oberes zu mittlerem Drittel des Philtrums, Indikation Koma, epileptischer Anfall, Zahnschmerzen, akuter Rückenschmerz, Stich 0,3 Cun senkrecht; Akupressur bei Koma/epileptischem Anfall mit dem Daumennagel"}
+].map(f => ({...f, modul:"3"}));
+
+const FAKTEN_MODUL4 = [
+{"kategorie": "Herz-Syndrome", "frage": "Nenne Funktion und Leitsymptome des Herzens (TCM)", "antwort": "Funktion: Intellekt, Herz-Kreislauf, Shen, Schlaf, Zunge, Sprache. Leitsymptome: Konzentrationsstörung, Schlechtschlaf, Palpitationen, funktionelle Herzbeschwerden, kalte Hände, Gedächtnisschwäche"},
+{"kategorie": "Herz-Syndrome", "frage": "Herz Qi-Schwäche, Yang-Schwäche, Blut-Mangel, Yin-Mangel - Symptome und Therapiepunkte?", "antwort": "Qi-Schwäche: Belastungsdyspnoe, müde - He5(7), Dü3, Bl15, Ren17, Bl17, Reha-Set. Yang-Schwäche: zusätzlich Kälte, geistige Trägheit - He3, Dü3, Bl15, Moxa. Blut-Mangel: Schreckhaftigkeit, vergesslich, blass - He7, He5, Pe6, Ren2/4/6/14/15, Bl17/20. Yin-Mangel: unruhiger Geist/Schlaf, Leere-Hitze - He5, He7, Ni7, Ren14, Pe6"},
+{"kategorie": "Perikard-Meridian", "frage": "Element, Umlauf und Charakter des Perikard-Meridians?", "antwort": "Yin-Meridian, Element Feuer, 3. Umlauf (Pe-SJ-Gb-Le), gekoppeltes Organ San Jiao (SJ), Meridianachse Leber"},
+{"kategorie": "Perikard-Meridian", "frage": "Wo beginnt und endet der Perikard-Meridian, wie verläuft der innere Ast?", "antwort": "Beginn Pe1 (1 Cun lateral der Mamille, 4. ICR), Verlauf beugeseitig medial über Ober-/Unterarm, Ende Pe9 (Fingerkuppe Dig. 3). Innerer Ast vom Perikard abwärts zu allen 3 Leibeshöhlen des San Jiao"},
+{"kategorie": "Perikard-Meridian", "frage": "Energetik/Indikationen des Perikard-Meridians?", "antwort": "Gewebe Blut, Sinnesorgan Zunge, Geschmack bitter, Emotion Freude, Jahreszeit Sommer, Organuhr 19-21 Uhr; Indikationen: psychosomatische Beschwerden, Herz-Kreislauf-Beschwerden, Übelkeit, Erbrechen, Beschwerden an der Hand"},
+{"kategorie": "Perikard-Meridian", "frage": "Pe1 - Eigenschaften?", "antwort": "Himmelsteich (Tianchi), Lage 4. ICR 1 Cun lateral der Mamille, Indikation: lokal, HRST, Mastitis, Stich max. 0,5 Cun schräg, Cave Pneumothorax"},
+{"kategorie": "Perikard-Meridian", "frage": "Pe3 - Eigenschaften?", "antwort": "Gewundener Teich (Quze), Lage Ellenbogengelenksquerfalte ulnar der Bizepssehne, Indikation: lokal (Epicondylitis ulnaris humeri), kühlt Hitze, Stich 0,3 Cun, Wasserpunkt"},
+{"kategorie": "Perikard-Meridian", "frage": "Pe4 - Eigenschaften?", "antwort": "Spaltentor (Ximen), Lage 5 Cun proximal von Pe7, Indikation: lokal, akute funktionelle Herz-Kreislaufstörungen, Stich 0,5-1 Cun, Xi-Punkt"},
+{"kategorie": "Perikard-Meridian", "frage": "Pe6 - Eigenschaften?", "antwort": "Innere Grenze (Neiguan), Lage 2 Cun proximal der Handgelenksquerfalte zwischen Flexor carpi radialis und Palmaris longus, Indikation: Erkrankungen oberer SJ, Übelkeit (Reise/Schwangerschaft/Chemo), Erbrechen, funktionelle Herz-Kreislaufstörungen, innere Unruhe/Angst, vegetative Dystonie, Stich 0,5 Cun, Luo-Punkt, Areal-FP Thorax, Meridian-FP, Kardinalpunkt (Yin Wei Mai)"},
+{"kategorie": "Perikard-Meridian", "frage": "Pe7 - Eigenschaften?", "antwort": "Spalte des Yin (Yinxi), Lage Handgelenksbeugefalte zwischen Flexor carpi radialis und Palmaris longus, Indikation: lokal, funktionelle Herzbeschwerden, Angina pectoris, Tachykardie, Rastlosigkeit, akute kardiale Beschwerden, Stich 0,5 Cun, Sedierungspunkt und Yuan-Punkt"},
+{"kategorie": "Perikard-Meridian", "frage": "Pe8 und Pe9 - Eigenschaften?", "antwort": "Pe8 'Palast der Mühen' (Laogong): zwischen Metacarpale II+III, kalte Hände, Karpaltunnelsyndrom, Stich 0,3 Cun, Hauselementpunkt (Feuerpunkt), Punktion schmerzhaft. Pe9 'Zhongchong': Fingerkuppe Dig. III, Palpitation, Kollaps, HRST, Unruhe, Angst, Schwindel, Fieber, Palmarekzem, Stich 0,3 Cun, Tonisierungspunkt/Holzpunkt, bei Fieber bluten lassen"},
+{"kategorie": "Perikard-Meridian", "frage": "Fasse die Punktkategorien des Perikard-Meridians zusammen", "antwort": "Jing: Pe9; Meridian-FP: Pe6; Tonisierung: Pe9; Sedierung: Pe7; Luo: Pe6; Yuan: Pe7; Xi: Pe4; Kardinalpunkt: Pe6; Mu: Ren17; Shu: Bl14. Prüfungsrelevant: 1, 3, 6, 7, 9. Wichtige Punkte: Pe3, 4, 6, 7, 8, 9"},
+{"kategorie": "San Jiao-Meridian", "frage": "Element, Umlauf und Charakter des San Jiao-Meridians?", "antwort": "Yang-Meridian, Element Feuer, 3. Umlauf (Pe-SJ-Gb-Le), gekoppeltes Organ Perikard, Meridianachse Gallenblase"},
+{"kategorie": "San Jiao-Meridian", "frage": "Wo beginnt und endet der San Jiao-Meridian?", "antwort": "Äußerer Ast: Beginn SJ1 (ulnarer Nagelwinkel Dig. IV), Verlauf Handrücken zw. Metacarpale 4/5, lateral Arm/Schulter/Nacken/Ohr, Ende lateraler Rand der Augenbraue. Innerer Ast zu den Organen der 3 Leibeshöhlen (Sanjiao)"},
+{"kategorie": "San Jiao-Meridian", "frage": "Indikationsfeld des San Jiao-Meridians?", "antwort": "Meridianbezogen: Handgelenk-/Schulterschmerz, HWS-Beschwerden, Kopfschmerz, Ohrenerkrankungen. Energetisch: Störungen der Verteilungsfunktion des SJ - Verteilung von Hitze und Nässe im Körper, z.B. Beinödeme"},
+{"kategorie": "San Jiao-Meridian", "frage": "SJ1 und SJ3 - Eigenschaften?", "antwort": "SJ1 'Guanchong': ulnarer Nagelwinkel Dig. IV, Kopf-/Armschmerzen, Laryngo-Pharyngitis, Stich 0,3 Cun, Jing-Punkt/Metallpunkt. SJ3 'Zhingzhu': Übergang Schaft-Köpfchen zwischen Metakarpalia IV/V, Ohrerkrankungen, Tinnitus, Schwindel, temporaler Kopfschmerz, Stich 0,3 Cun, Tonisierungspunkt/Holzpunkt"},
+{"kategorie": "San Jiao-Meridian", "frage": "SJ4 und SJ5 - Eigenschaften?", "antwort": "SJ4 'Yangchi': dorsale Handgelenksquerfalte, 'Katerpunkt', Schulter-Armschmerzen, Laryngo-Pharyngitis, vasomotorischer Kopfschmerz, Stich 0,3 Cun, Yuan-Punkt. SJ5 'Waiguan': 2 Cun proximal der dorsalen Handgelenksquerfalte zwischen Radius/Ulna, HWS-Syndrom/-Distorsion, muskeldetonisierend auf Trapezius, Stich 0,5 Cun, Luo-Punkt/Meridianfernpunkt"},
+{"kategorie": "San Jiao-Meridian", "frage": "SJ6, SJ8, SJ10 - Eigenschaften?", "antwort": "SJ6 'Zhigou': 3 Cun proximal, akute Laryngo-Pharyngitis, Magen-Darm-Erkrankungen, Feuer-Punkt, 'One-Point' bei akuter Nackensteifigkeit. SJ8 'Sanyangluo': 4 Cun proximal, Schulter-/Thorax-/Nackenschmerz, Gruppen-Luo-Punkt, 'One-Point' bei Rippenprellung. SJ10 'Tianjing': tiefste Stelle Fossa olecrani, Hitzeprozesse (Pruritus, Urtikaria), Sedierungspunkt, entgegen Meridianverlauf stechen unterstützt Sedierung"},
+{"kategorie": "San Jiao-Meridian", "frage": "SJ13 und SJ14 - Eigenschaften?", "antwort": "SJ13 'Naohui': analog Di14, Hinterrand Deltamuskelspitze, lokal Schulterschmerzen, Stich 1-2 Cun. SJ14 'Jianliao': hinteres Schulterauge (analog Di15 = vorderes), lokal Schulterschmerzen, Stich 0,5-1 Cun parallel Akromion. Bilden mit Di14+15 das 'Schulterquartett'"},
+{"kategorie": "San Jiao-Meridian", "frage": "SJ15 und SJ17 - Eigenschaften?", "antwort": "SJ15 'Tianliao': Hälfte zwischen dorsalem Akromion und C7, oft Triggerpunkt, senkrecht darüber liegt Gb21, Stich bis max. Periost Fossa supraspinata. SJ17 'Yifeng': hinter Ohrläppchen vor Mastoid (Atlastherapie C1), HWS-Blockierungen, Schwindel, Tinnitus; tief nach vorn-oben stechen mit kräftigem Deqi, kein Sprechen/Kopfdrehen während Nadelung"},
+{"kategorie": "San Jiao-Meridian", "frage": "SJ18-20 und SJ21 - Eigenschaften?", "antwort": "SJ18-20: auf der Kopfhaut gleichmäßig um das Ohr verteilt, SJ20 an der Ohrspitze, lokal bei Tinnitus, Stich 0,3 Cun tangential. SJ21 'Ermen': oberster der 3 Ohrpunkte am Ohrmuschelansatz vor dem Tragus, Ohrenerkrankungen/Kiefergelenksprobleme, bei leicht geöffnetem Mund stechen, Cave A. temporalis"},
+{"kategorie": "San Jiao-Meridian", "frage": "Was verbindet SJ21, Dü19 und Gb2?", "antwort": "Alle drei liegen auf einer vertikalen Linie vor dem Ohr und lassen sich mit einer Nadel 'auffädeln' ('3 auf einen Streich')"},
+{"kategorie": "San Jiao-Meridian", "frage": "SJ23 - Eigenschaften?", "antwort": "'Sizhukong' (Seidenbambusloch), Lage laterales Augenbrauenende, Indikation: lokal, seitlicher Kopfschmerz, Schwindel, Tinnitus, Stich 0,3 Cun, wichtig für akute Augenerkrankungen"},
+{"kategorie": "San Jiao-Meridian", "frage": "Fasse die Punktkategorien des San Jiao-Meridians zusammen", "antwort": "Jing: SJ1; Meridian-FP: SJ5; Tonisierung: SJ3; Sedierung: SJ10; Luo: SJ5; Yuan: SJ4; Xi: SJ7; Kardinalpunkt: SJ5; Mu: Ren5; Shu: Bl22. Prüfungsrelevant: 1, 3, 5, 14, 17, 21, 23. Wichtige Punkte: SJ3, 5, 8, 13, 14, 15, 17"},
+{"kategorie": "Axomera", "frage": "Was ist Axomera (perkutane bioelektrische Stimulation)?", "antwort": "Technik basierend auf transepithelialen Potentialen/gewebespezifischen elektrischen Feldern, die Migration elektrosensitiver Zellen sowie Entzündung/Regeneration steuern (z.B. Axolotl); appliziert diese Felder adaptiert für den Menschen über Akupunkturnadeln an Ahshi-Punkten (Axo-Punkten)"},
+{"kategorie": "Axomera", "frage": "Wie unterscheidet sich Axomera von Elektroakupunktur/TENS?", "antwort": "Undulierender Gleichstrom statt gepulstem/Wechselstrom, Stromstärke ca. 1/500 von TENS, in der Dimension zellulärer Ströme; Behandlung ausschließlich über Ahshi-Punkte, exakte Punktsuche mit Klopfen-Vibrieren-Palpieren"},
+{"kategorie": "Axomera", "frage": "Indikationen und Vorgehen bei Axomera am 3. Umlauf?", "antwort": "Indikationen: Schulterarmschmerz, Radikulitis, Supra-/Infraspinatus-Syndrom, Karpaltunnelsyndrom, Migräne, Clusterkopfschmerz, Gesäß-/Trochanterschmerz, Ischialgie, Achillodynie, Morton-Neuralgie, OSG-Distorsion, L5-Radikulopathie; Stich exakt an den Schmerzpunkt, wenige mm zurückziehen, 30 Min Stimulation, 1-6 Behandlungen 1-2x/Woche, ggf. kombiniert mit Akupunktur"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Element, Umlauf und Charakter des Gallenblasen-Meridians?", "antwort": "Yang-Meridian, Element Holz, 3. Umlauf (Pe-SJ-Gb-Le), gekoppeltes Organ Leber, Meridianachse San Jiao"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Wo beginnt und endet der Gallenblasen-Meridian?", "antwort": "Äußerer Ast: lateraler Orbitawinkel, Ohr, lateraler Kopf, Nacken, Schulter, Flanke, Hüfte, Bein lateral ('Generalsstreifen'), Ende lateraler Nagelwinkel 4. Zehe. Innerer Ast: Auge, Brust, Zwerchfell, Leber, Gallenblase, Unterbauch"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Indikationsfeld/Energetik des Gallenblasen-Meridians?", "antwort": "Gewebe Muskeln/Sehnen, Sinnesorgan Auge, Geschmack sauer, Emotion Mut/Wut, Jahreszeit Frühling, Organuhr 23-1 Uhr; Indikationen: Augenerkrankungen, HWS-/Kopfschmerz, Rückenbeinschmerz, Holzelement-Dysbalancen, Muskel-/Sehnen-/Kopfschmerz, Zoster-Neuralgie"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Gb1 und Gb2 - Eigenschaften?", "antwort": "Gb1 'Tongziliao': 0,5 Cun seitlich des lateralen Augenwinkels, Kopfschmerz, Trigeminusneuralgie II. Ast, Augenerkrankungen, Stich 0,5 Cun. Gb2 'Tinghui': unterster der 3 Ohrpunkte (Gb2-Dü19-SJ21) vor der Incisura intertragica, Kiefergelenk/Ohr, Tinnitus, Kopfschmerz, Stich 0,5 Cun"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Gb8 und Gb14 - Eigenschaften?", "antwort": "Gb8 'Shuaigu': 1,5 Cun oberhalb der Ohrspitze, temporaler/parietaler Kopfschmerz, M. Menière, Schwindel, Augenerkrankungen, tangential 0,5-1 Cun. Gb14 'Yangbai': 1 Cun über der Augenbraue in Pupillarlinie, Stirn-/Temporalkopfschmerz, Sinusitis frontalis, Konjunktivitis, Trigeminusneuralgie 1. Ast, Nackenschmerz, tangential 0,5-1 Cun"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Gb20 - Eigenschaften?", "antwort": "'Fengchi' (Windteich), Lage Grube begrenzt von Occiput und lateralem Trapeziusrand, 1,5 Cun paramedian, Indikation: Nacken-/Hinterkopfschmerz, Schwindel, Augenerkrankungen, M. Menière, Hypertonus, grippale Infekte/Winderkrankungen (z.B. Fazialisparese), C0/1-Blockierung; Stich schräg Richtung gegenüberliegendes Auge, Windpunkt"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Gb21 - Eigenschaften?", "antwort": "'Jianjing' (Brunnen der Schulter), höchster Punkt der Schulter auf M. trapezius pars descendens, senkrecht über SJ15 (Mitte C7-dorsales Akromion), Indikation: Nacken-/Schulterschmerz, Qi-Verteilungsstörung vertikal ('heißer Kopf, kalte Füße'), Stich 0,5-1 Cun in Muskelbauch, Cave Pneumothorax"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Gb24 und Gb25 - Eigenschaften?", "antwort": "Gb24 'Riyue': MCL 7. ICR, Störungen mittlerer SJ, Gallenkolik, Schluckauf, Mu-Punkt Gallenblase, Stich 0,3-0,5 Cun, Achtung Pneumothorax. Gb25 'Jingmen': hintere Axillarlinie, Ende 12. Rippe, Interkostalneuralgie, Nierenkolik/-erkrankungen, Mu-Punkt Niere, Stich 0,5-1 Cun"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Gb30 und Gb31 - Eigenschaften?", "antwort": "Gb30 'Huantiao': Übergang mittleres/laterales Drittel zw. Hiatus sacralis und Trochanter major, Coxalgie, LWS-Schmerz mit Ausstrahlung ins Gesäß, ISG-Störungen, Ischialgie, Stich bis max. 10 cm, Vorsicht N. ischiadicus. Gb31 'Fengshi': 7 Cun über Kniegelenksquerfalte zwischen Vastus lateralis/Bizeps femoris, Hüft-/Rücken-/Knieschmerzen, Wind-Punkt (vgl. Gb20)"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Gb34 und Gb35 - Eigenschaften?", "antwort": "Gb34 'Yanglingquan': ventrokaudal des Fibulaköpfchens, Knieerkrankungen, Muskel-Sehnen-Erkrankungen (z.B. Epicondylitis), seitlicher Thoraxschmerz, Spasmolyse, Stich 0,5-1 Cun, Meisterpunkt der Muskeln/Sehnen und Meridian-Fernpunkt. Gb35 'Yangjiao': 7 Cun über Malleolus lateralis an Fibulahinterkante, Knie-/Fußschmerzen"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Wie sind die Punkte Gb35-39 lokalisiert und welche Energetik haben sie?", "antwort": "Alle proximal des Malleolus lateralis, an Vorder- oder Hinterkante der Fibula: Gb35 (7 Cun, Hinterkante, -), Gb36 Waiqiu (7 Cun, Vorderkante, Xi-Punkt), Gb37 Guanming (5 Cun, Vorderkante, Luo-Punkt), Gb38 Yangfu (4 Cun, Vorderkante, Sedierungspunkt), Gb39 Xuanzhong (3 Cun, Hinterkante, Meisterpunkt Nerven)"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Gb40 und Gb41 - Eigenschaften?", "antwort": "Gb40 'Qiuxu': Grube ventrokaudal des Malleolus lateralis, OSG/Handgelenksdistorsion, Gb-Kopfschmerz, L5-Syndrom, Yuan-Punkt. Gb41 'Zulinqi': Übergang Schaft-Basis Ossa metatarsalia IV/V, Fußschmerzen, meridianbezogene Störungen, Menstruationsbeschwerden/PMS, Meridian-Fernpunkt, Kardinalpunkt (Dai Mai)"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Gb43 und Gb44 - Eigenschaften?", "antwort": "Gb43 'Xiaxi': Schwimmhautpunkt zwischen Dig. IV/V, Fußwurzel-, Kopf- und Flankenschmerz, Tonisierungspunkt/Wasserpunkt. Gb44 'Zuqiaoyin': lateraler Nagelwinkel 4. Zehe, bei Yang-Exzess (z.B. Gb-Migräne) bluten lassen oder sedieren, Jing-Well-Punkt"},
+{"kategorie": "Gallenblasen-Meridian", "frage": "Fasse die Punktkategorien des Gallenblasen-Meridians zusammen", "antwort": "Jing: Gb44; Meridian-FP: Gb34/41; Areal-FP Flanke: Gb34; Tonisierung: Gb43; Sedierung: Gb38; Xi: Gb36; Luo: Gb37; Yuan: Gb40; Kardinalpunkt: Gb41; Meisterpunkte: Gb34 (Muskel/Sehnen), Gb39 (Nerven); Mu: Gb24; Shu: Bl19. Prüfungsrelevant: 1, 2, 8, 20, 21, 30, 34, 39, 41, 44. Wichtige Punkte: Gb1, 2, 8, 14, 20, 21, 24, 25, 30, 31, 34-41, 43, 44"},
+{"kategorie": "Leber-Syndrome", "frage": "Funktion und Leitsymptome der Leber (TCM)?", "antwort": "Funktion: Blutspeicher, Blutbeweger, harmonischer Qi-Fluss, Sehnen, Muskeln, Auge. Leitsymptome: Probleme an Sehnen/Bändern/Gelenkkapseln/Muskeln, seltener periphere Nerven, Augen, Menses, Psyche"},
+{"kategorie": "Leber-Syndrome", "frage": "Leber Qi-Stagnation, Blut-Stagnation, Blut/Yin-Schwäche, aufsteigendes Yang - Symptome und Therapiepunkte?", "antwort": "Qi-Stagnation: Nackenschmerz, Spannungskopfschmerz, Gereiztheit - Le3, Pe6, Le14, Bl18. Blut-Stagnation: lokaler umschriebener Schmerz nach Trauma/Überlastung - Le3, lokale Therapie, Elektro, Schröpfen. Blut-/Yin-Schwäche: fehlende Belastbarkeit, schneller Overuse, Blässe, Trockenheit, Rupturen - Le3, Le8, MP10, Bl17/18, zusätzlich Yin: Lu7, Ren6/14/17. Aufsteigendes Yang: Kopfschmerz, Migräne - Le2, Gb38"},
+{"kategorie": "Leber-Meridian", "frage": "Element, Umlauf und Charakter des Leber-Meridians?", "antwort": "Yin-Meridian, Element Holz, 3. Umlauf (Pe-SJ-Gb-Le), gekoppeltes Organ Gallenblase, Meridianachse Perikard"},
+{"kategorie": "Leber-Meridian", "frage": "Wo beginnt und endet der Leber-Meridian?", "antwort": "Äußerer Verlauf: Beginn Le1 (lateraler Nagelwinkel Großzehe), über medialen Fußspann, Bein medial, Inguinal-/äußere Genitalregion, Flanke, Ende Le14 (6. ICR MCL). Innerer Ast: Magen, Leber, Gallenblase, Zwerchfell, Lunge, Kehle, Nasen-Rachen-Raum, Augen, Du Mai"},
+{"kategorie": "Leber-Meridian", "frage": "Indikationsfeld/Energetik des Leber-Meridians?", "antwort": "Gewebe Muskeln/Sehnen, Sinnesorgan Auge, Geschmack sauer, Emotion Wut/angestaute Gefühle, Jahreszeit Frühling, Organuhr 1-3 Uhr; Indikationen: medialer Knieschmerz, Leber-Gallenblasen-Erkrankungen, Migräne, urogenitale Störungen, Augenerkrankungen, Anspannung, Stresssymptome"},
+{"kategorie": "Leber-Meridian", "frage": "Le1 und Le2 - Eigenschaften?", "antwort": "Le1 'Dadun': lateraler Nagelwinkel Großzehe, urogenitale Störungen, Stich 0,3 Cun, Jing-Well-Punkt. Le2 'Xingjian': Schwimmhaut zwischen 1./2. Zehe, Großzehengrundgelenk, Scheitel-Kopfschmerz, Augenerkrankungen, Menstruationsstörungen, Enuresis, Hypertonie, Spasmolyse, Stich 0,5 Cun, Sedierungspunkt/Feuerpunkt"},
+{"kategorie": "Leber-Meridian", "frage": "Le3 - Eigenschaften?", "antwort": "'Taichong' (Höchster Angriffspunkt), anatomisch analog Di4, proximaler Winkel zwischen Metatarsale I+II, Indikation: Menstruationsstörungen, PMS, klimakterische Beschwerden, urogenitale Beschwerden, Kopfschmerz, allgemeine Schmerzen, psychische Entspannung, psychosomatische Beschwerden, Hypertonus, Augenerkrankungen, Leber-Gallenblasen-Erkrankungen, Epilepsie bei Kindern; Stich 0,5 Cun, Yuan-Punkt/Erde/Meridianfernpunkt; 'Leber 3 - immer dabei!'; häufige Kombination '4 Tore' = Di4 + Le3"},
+{"kategorie": "Leber-Meridian", "frage": "Le5 und Le6 - Eigenschaften?", "antwort": "Le5 'Ligou': 5 Cun oberhalb Malleolus medialis, Tibiahinterkante, Unterschenkelschmerzen, urogenitale Störungen (Impotenz, Menstruationsprobleme), Stich 0,5-1 Cun, Luo-Punkt. Le6 'Zhongdu': 7 Cun oberhalb Malleolus medialis, Tibiahinterkante, akute Leber-/Gallenblasen-Qi-Störungen (Kolik, Entzündung), Stich 0,5-1 Cun, Xi-Punkt"},
+{"kategorie": "Leber-Meridian", "frage": "Le8 - Eigenschaften?", "antwort": "'Ququan' (Gebogene Quelle), Lage Kniegelenksquerfalte vor Sehnen von M. semimembranosus/semitendinosus, Indikation: Knieschmerzen, urogenitale Störungen (Pruritus vulvae, Miktionsprobleme), Muskel-/Sehnenerkrankungen, Stich 0,5-1 Cun, Tonisierungspunkt/Wasserpunkt; vergleiche Ni10 (analoge Lage bei anderem Kniewinkel)"},
+{"kategorie": "Leber-Meridian", "frage": "Le13 und Le14 - Eigenschaften?", "antwort": "Le13 'Zhangmen' (Gesetzestor): mittlere Axillarlinie, freies Ende der 11. Rippe, beeinflusst Yin aller Zang-Organe, Mu-Punkt Milz, Meisterpunkt der Yin-Organe, Yin tonisieren bei Entzündungsbereitschaft. Le14 'Qimen' (Zeitliches Tor): 6. ICR MCL, Mu-Punkt Leber, Thorax-/Abdominalschmerzen, Verdauungsprobleme, akute Leber-Qi-Störungen, Pruritus genitalis, Cave Pneumothorax; vergleiche Gb24"},
+{"kategorie": "Leber-Meridian", "frage": "Merkhilfe: welcher Thoraxpunkt liegt in welchem ICR/an welcher Rippe (MCL)?", "antwort": "5. ICR = Ma18 (Mamille), 6. ICR = Le14 (Mu Leber), 7. ICR = Gb24 (Mu Galle), Ende 11. Rippe = Le13 (Mu Milzpankreas), Ende 12. Rippe = Gb25 (Mu Niere)"},
+{"kategorie": "Leber-Meridian", "frage": "Fasse die Punktkategorien des Leber-Meridians zusammen", "antwort": "Jing: Le1; Meridian-FP: Le3; Tonisierung: Le8; Sedierung: Le2; Luo: Le5; Yuan: Le3; Xi: Le6; Mu: Le14; Shu: Bl18; Meisterpunkt: Le13. Prüfungsrelevant: Le1, 2, 3, 8, 13, 14. Wichtige Punkte: Le1, 2, 3, 5, 8, 13, 14"},
+{"kategorie": "Extrapunkte", "frage": "Wie sind Extrapunkte systematisiert?", "antwort": "WHO-Liste mit nummerierten Punkten, WHO-Einteilung nach Regionen (EX-HN Kopf/Hals, EX-CA Brust/Bauch, EX-B Rücken, EX-UE obere Extremität, EX-LE untere Extremität), P.a.M. = Punkt außerhalb der Meridiane, NP = Neupunkt, Spezialpunkte; beste Identifikation über den chinesischen Namen"},
+{"kategorie": "Extrapunkte", "frage": "Sishencong - Eigenschaften?", "antwort": "'Die vier Weisen' (EX-HN/KH1), Lage 4x im Abstand von 1 Cun um Du20 herum, entspricht dem Kronenchakra, unterstützt Du20, beruhigt den Geist; Indikation: Schlafstörungen, psychische Störungen, Unruhe, Kopfschmerz; Stich 0,5 Cun tangential"},
+{"kategorie": "Extrapunkte", "frage": "Anmian 1+2, Yintang, Taiyang - Eigenschaften?", "antwort": "Anmian 1+2: Strecke SJ17-Gb20 in Viertel geteilt, zwischen 1./2. und 3./4. Viertel, bei Schlafstörungen, Stich 0,5-1 Cun tangential. Yintang ('Stempelhalle', EX-HN/KH3): zwischen den Augenbrauen, Rhinitis, Nasennebenhöhlenentzündung, Kopfschmerz, Stich 0,5-1 Cun tangential kaudal mit Knochenkontakt. Taiyang ('Helles Yang', EX-HN/KH5): lateral des Orbitarandes in Mulde am Schnittpunkt Braue/Unterlid, Kopfschmerz, Trigeminusneuralgie, Fazialisparese, Augenerkrankungen, Stich 0,5-1 Cun orthograd"},
+{"kategorie": "Extrapunkte", "frage": "Dingchuan und Huatuo - Eigenschaften?", "antwort": "Dingchuan ('Asthma beruhigen', EX-B/EX-R1): 0,5 Cun lateral von Du14 (C7-Unterkante), Indikation Asthma, immer zusammen mit Du14 stechen ('Krähenfuß'). Huatuo (EX-B/EX-R2): 28 Punktepaare je 0,5 Cun lateral der Unterkante der Processus spinosi, lokal bei Dornfortsatzschmerzen, Rückenschmerz, segmentale Beschwerden, Radikulitiden, unterstützt Shu-Punkte, Stich max. bis Wirbelkörper/Facette/Querfortsatz"},
+{"kategorie": "Extrapunkte", "frage": "Shiqizhui - Eigenschaften?", "antwort": "'17. Wirbelkörper' (EX-B/R8), Lage unterhalb LWK5 auf dem Du Mai; Indikation: medialer Kreuzschmerz, 'Durchbrechschmerz', Dysmenorrhoe, vaginale Blutungen, kann Wehen auslösen; Stich 1-2 cm tief ins Lig. interspinale"},
+{"kategorie": "Extrapunkte", "frage": "Extrapunkte am Knie (Kuangu, Neixiyan, Xixan)?", "antwort": "Ex-LE(BF)1 'Kuangu': Punktepaar je 1,5 Cun medial/lateral von Ma34, bei Hüft-/Kniegelenksschmerzen. Ex-LE(BF)4 'Neixiyan' (=Ex32): mediales Knieauge, Knieschmerz. Ex-LE(BF)5 'Xixan' (Ma35): laterales Knieauge, Knieschmerz"},
+{"kategorie": "Extrapunkte", "frage": "Duyin - Eigenschaften?", "antwort": "Ex-LE(BF)11 'Duyin' ('Einzigartiges Yin'), Lage plantar Mitte der Querfalte des distalen Interphalangealgelenks der 2. Zehe; Indikation: akute Angina pectoris, Plazentalösungsstörungen, Dysmenorrhoe - gynäkologischer Spezialpunkt"},
+{"kategorie": "Extrapunkte", "frage": "Extrapunkte am Auge (Qiuhou, Yuyao)?", "antwort": "Qiuhou ('hinter und unter der Orbita'): unterer Orbitarand, Grenze lateral/medial Viertel, Augenerkrankungen, Stich 0,3-0,5 Cun. Yuyao ('Fischrücken'): Mitte der Augenbraue, Augenerkrankungen, Stich senkrecht oder schräg zum Auge 0,3-0,5 Cun"},
+{"kategorie": "Extrapunkte", "frage": "Baxie und Bafeng - Eigenschaften?", "antwort": "Baxie (Ex-UE/AF, 'acht Austreibende'): in den Interdigitalfalten der Finger, leitet Hitze aus, Arthritis, pcP, springender Finger, Heberden-Arthrosen. Bafeng (Ex-LE/BF10, 'acht Winde'): in den Interdigitalfalten der Zehen, Morton-Neuralgie, leitet Hitze aus, Arthritis, pcP, Metatarsalgie"},
+{"kategorie": "Extrapunkte", "frage": "Welche Extrapunkte sind prüfungsrelevant?", "antwort": "Yintang (Ex1), Taiyang (Ex2), Ex-R1 (Dingchuan), Ex-R2 (Huatuo), Ex-R8 (Shiqizhui), Ex-BF1, 5, 10, 11 (Kuangu, Xixan, Bafeng, Duyin); wichtige Extrapunkte insgesamt: Sishencong, Yintang, Taiyang, Dingchuan, Huatuo, Shiqizhui, Extrapunkte Knie, Bafeng/Baxie"}
+].map(f => ({...f, modul:"4"}));
+
+const ALL_FAKTEN = [...FAKTEN_LUNGE, ...FAKTEN_DICKDARM, ...FAKTEN_MODUL2, ...FAKTEN_MODUL3, ...FAKTEN_MODUL4];
+
+const LUNGE_POINTS = [
+  ["Lu1","Mittlerer Palast","Mu-Punkt","1 Cun caudal der Clavicula / 6 Cun lateral","Asthma, Bronchitis, Pneumonie, Brust-/Schulterschmerz","Cave Pneumothorax, max. 0,5 Cun",true],
+  ["Lu5","Teich der Ellenbeuge","Sedierungspunkt","Ellenbeuge","Lungen-/Hauterkrankungen","—",true],
+  ["Lu6","Große Öffnung","Xi-Punkt","Unterarm","Akute Lungenerkrankungen (Asthma, Allergie, Bronchitis)","—",false],
+  ["Lu7","Lie Que","4-fach-Punkt (Areal-FP Nacken, Meridian-FP Lunge, Kardinal, Luo)","Handgelenk","Nacken, Lungen-Yin stärken","schaltet Ren Mai ein",true],
+  ["Lu9","—","3-fach-Punkt (Tonisierung, Yuan, Meisterpunkt Gefäße)","Handgelenk","Stärkt Hausenergie Lunge, Yin/Yang-Booster","—",true],
+  ["Lu11","—","Jing-Punkt","Radialer Nagelfalzwinkel Daumen","Bronchitis, Reizhusten","Mikroaderlass bei Yang-Fülle",false],
+];
+
+const DICKDARM_POINTS = [
+  ["Di1","Shangyang","Jing-Punkt","0,1 Cun medial radiale Nagelfalz","Ausleiten pathogener Faktoren, Infekte","0,1 Cun, evtl. bluten",true],
+  ["Di2","Erban","Sedierungspunkt","Proximal Basis radial Dig.2","Energetisch","0,3 Cun",false],
+  ["Di3","Sanjian","—","Radial-proximal Grundgelenk Dig.2","Lokal, 'Maushand'","bis 1 Cun",false],
+  ["Di4","Hegu","Fernpunkt Meridian, Areal-FP Gesicht, Yuan-Punkt","Höchster Punkt M. adductor pollicis","Wichtigster Schmerzpunkt, Infekte","1-2 Cun, kräftiges Deqi",true],
+  ["Di5","Yangxi","—","Tabatiere","Lokal, Augenfernpunkt","0,5 Cun",false],
+  ["Di6","Pianli","Luo-Punkt","3 Cun proximal Di5","Energetisch/Metall/Lunge","0,5 Cun, kräftiges Deqi",false],
+  ["Di10","Shousanli","—","2 Cun distal Di11","Armprobleme, Tennisarm, Lähmung","1 Cun",true],
+  ["Di11","Quchi","Tonisierungspunkt","Ende Ellenbeugefalte, 90° gebeugt","Abwehrschwäche, Infektanfälligkeit, Fieber, Hitze","1-2 Cun",true],
+  ["Di14","Binao","—","Schnittpunkt Deltoidrand","Lokal Schulter/Arm","1-2 Cun ventral am Humerus",false],
+  ["Di15","Jianyu","—","Unter ventralem Acromionwinkel","Lokal Schulter","0,5-1 Cun",true],
+  ["Di18","Futu","—","3 Cun lateral Schildknorpel","Heiserkeit, Husten, Struma","Achtung Gefäße!",false],
+  ["Di20","Yingxiang","—","Unterkante Nasenflügel","Rhinitis, Erkältung, Trigeminusneuralgie","0,5 Cun",true],
+];
+
+const MAGEN_POINTS = [
+  ["Ma1","Chengqi","—","Mitte unterer Orbitarand, unter Bulbus","Lokal, alle Augenerkrankungen","Cave retrobulbäre Blutung (Erblindungsgefahr)",true],
+  ["Ma2-8","Kopfpunkte","—","Von Foramen infraorbitale bis 3 Cun über Augenbraue","Trigeminusneuralgie, Zahnschmerz, Kopfschmerz, TMJ","Ma2,3,4,5,6,7,8 alle lokal",true],
+  ["Ma12","Quepen","—","Mammillarlinie, Fossa supraclavicularis","Thoraxschmerz, Lungen-/Magenerkrankungen","0,5-1 Cun",false],
+  ["Ma17","Ruzhong","—","Mamille","Nur anatomische Orientierung","Nicht nadeln",false],
+  ["Ma21","Liangmen","Mu-Punkt Magen (jap.)","2 Cun paramedian, 4 Cun über Nabel","Übelkeit, Erbrechen, Gastritis, Yin-Mangel","Oft mit Ren12 kombiniert",false],
+  ["Ma25","Tianshu","Mu-Punkt Dickdarm","2 Cun lateral der Mittellinie, Nabelhöhe","Gastritis, Ulcus, Reizdarm, Obstipation, Diarrhoe","1-2 Cun",true],
+  ["Ma29","Guilai","—","2 Cun lateral, 1 Cun über Symphyse","Unterbauch, urogenital, Dysmenorrhoe, Infertilität","1-2 Cun",false],
+  ["Ma30","Qichong","—","1 Cun unter Ma29 auf dem Knochen","Wie Ma29, stärker bei Infertilität/Impotenz","Auch bei Kaiserschnittnarbe",false],
+  ["Ma31","Bi Guan","—","Kreuzung SIAS/Symphysenoberkante","Coxarthrose, Leistenschmerz, Hüftdysplasie","1-3 Cun",true],
+  ["Ma32","Fu Tu","—","6 Cun über Patella auf Linie Ma31","Oberschenkelschmerz, Lähmung, Atrophie","1-2 Cun",false],
+  ["Ma34","Lianqiu","Xi-Punkt","Außenrand Patella, 2 Cun über Oberkante","Knieerkrankungen, akute Magenerkrankungen, Mastitis","1-2 Cun",true],
+  ["Ma35","Dubi","'Laterales Knieauge'","Laterale Vertiefung neben Lig. patellae","Alle Knieerkrankungen","Teil des 'Kniequartetts'",true],
+  ["Ma36","Zusanli","Ton., Erdpunkt/Eigenelement, Meridian-FP","3 Cun unter Ma35, 1 QF lat. Tibiakante","Magen-Darm, Knie/Bein, psych./phys. Schwäche","Teil des Reha-Sets (6x6=36)",true],
+  ["Ma37","Shangjuxu","Unterer Seepunkt Dickdarm","6 Cun unter Ma35","Diarrhoe","Kühlt Hitze, beseitigt Feuchtigkeit",true],
+  ["Ma38","Tiaokou","—","8 Cun unter Ma35, Mitte Unterschenkel","Schultererkrankungen, Mobilisationspunkt","Bewegen während Stimulation",true],
+  ["Ma39","Xiajuxu","Unterer Seepunkt Dünndarm","9 Cun unter Ma35","Diarrhoe","Kühlt Hitze, beseitigt Feuchtigkeit",false],
+  ["Ma40","Fenglong","Luo-Punkt","8 Cun unter Ma35, 2 QF lat. Tibiakante","Zu viel Schleim, NNH, Bronchitis, Kopfschmerz","Beseitigt Schleim",true],
+  ["Ma41","Jiexi","Tonisierungspunkt","Mitte OSG zw. Sehnen","Sprunggelenkerkrankungen, Distorsion, Arthrose","Max. 1 Cun",false],
+  ["Ma42","Chongyang","Yuan-Punkt","Proximal Basis MFK 2+3","Mittelfußschmerz, Ganglion, Arthritis","0,5 Cun",false],
+  ["Ma44","Neiting","Fernpunkt Kopf/Gesicht","0,5 Cun proximal Schwimmhautfalte MFK 2/3","Kopf-/Gesichts-/Abdomen-/Fußschmerz","Analgetischer Punkt des Beines",true],
+  ["Ma45","Lidui","Sedierungspunkt, Jing-Punkt","Lateraler Nagelwinkel 2. Zehe","Yang-Exzess Magen, Ulcus, Gastritis","0,3 Cun, evtl. bluten lassen",true],
+];
+
+const MILZPANKREAS_POINTS = [
+  ["MP1","Yinbai","Jing-Punkt (Yang tonisierend, Holz)","Großzehe, medialer Nagelfalz","Yang-Schwäche Milz, Ödeme, kalte Extremitäten","Tonisierend",true],
+  ["MP2","Dadu","Tonisierungspunkt, Feuer","Distal Großzehengrundgelenk","Bursitis bei Hallux valgus","0,3 Cun",false],
+  ["MP3","Taibai","Yuan-Punkt, Erde","Proximal Großzehengrundgelenk","Bursitis, Diarrhoe","0,3-1 Cun",true],
+  ["MP4","Gongsun","Luo-Punkt, Kardinal Chong Mai","Distal Basis Metatarsale 1","Yin ton. bei Magen-/Verdauungsproblemen, gynäkologisch","0,3 Cun",true],
+  ["MP5","Shangqiu","Sedierungspunkt, Metall","Schnittpunkt am Innenknöchel","Magen-Darm-Erkrankungen","Bluten bei Hitze im OSG",false],
+  ["MP6","Sanyinjiao","Meridian-FP, Areal-FP Unterbauch","3 Cun proximal des Innenknöchels","Stärkster Yin-Tonisierer, urogenital, Geburt, Allergie","1-2 Cun",true],
+  ["MP8","Diji","Xi-Punkt","3 Cun unter MP9 bzw. Tibiakopfkante","Energieexzess MP, Dysmenorrhoe","1-2 Cun",true],
+  ["MP9","Yinlingquan","Wasserpunkt","Direkt unter Tibiakopfkante","Lokal entwässernd","MP9+Ma40 = Anti-Feuchte-Set",true],
+  ["MP10","Xuehai","'Kühlt das Blut'","2 Cun über med. Patellawinkel","Antiallergisch, Immunstimulation","Teil des Kniequartetts",true],
+  ["MP21","Dabao","Oberer Luo-Punkt","Mittlere Axillarlinie, 6. ICR","Thorax-Schmerzen, Lungenerkrankungen","Cave Pneumothorax",true],
+];
+
+const RENMAI_POINTS = [
+  ["Ren1","Hui Yin","—","Mitte des Dammes","Hämorrhoiden, Pruritus, Inkontinenz","Bis 0,7 Cun senkrecht",true],
+  ["Ren3","Zhongji","Mu-Punkt Blase","1 Cun über Symphysenoberkante","Urogenital, chron. Zystitis","Bis 1,5 Cun senkrecht",true],
+  ["Ren4","Guanyuan","Mu-Punkt Dünndarm","2 Cun über Symphysenoberkante","Gynäkologisch, Verwachsungen, Unterbauchschmerzen","Bis 1,5 Cun senkrecht",true],
+  ["Ren5","Shimen","Mu-Punkt Sanjiao","3 Cun über Symphysenoberkante","Amenorrhoe, Schmerzen, Durchfall","Bis 0,8 Cun senkrecht",true],
+  ["Ren6","Qihai","Yin-/Yang-Tonisierer","1,5 Cun unter dem Bauchnabel","Antriebsschwäche, Erschöpfung, Kälte, Dysmenorrhoe","Reha-Set: Ren6+Ma36+MP6",true],
+  ["Ren8","Shenque","—","Mitte des Nabels","Yang-Mangel Milz, Durchfall, Kälte","Nur Moxa, keine Nadelung",false],
+  ["Ren9","Shuifen","—","1 Cun oberhalb des Nabels","Diarrhoe, Aszites, Ödeme","Bis 1 Cun senkrecht",false],
+  ["Ren12","Zhongwan","Mu-Punkt Magen, Meister Fu-Organe","4 Cun über dem Nabel","Gastritis, Sodbrennen, Erbrechen","Bis 1,5 Cun senkrecht",true],
+  ["Ren14","Juque","Mu-Punkt Herz","6 Cun über dem Nabel","Tachykardie, Unruhe, Schwindel, Leere-Hitze","Bis 0,5 Cun senkrecht",false],
+  ["Ren17","Danzhong","Mu-Punkt Perikard, Meister Respiration","Zwischen den Brustwarzen","Asthma, Bronchitis, Unruhe, Palpitationen","Tangential nach unten, Cave Foramen",true],
+  ["Ren22","Tiantu","—","Zentrum Fossa suprasternalis","Heiserkeit, Pharyngitis, Tracheitis","Bis 1 Cun parallel zum Sternum",false],
+  ["Ren23","Lianquan","—","Oberer Rand des Zungenbeins","Heiserkeit, Aphasien, Speicheln, Aphten","Tangential nach oben",true],
+  ["Ren24","Chengjiang","—","Zwischen Lippe und Unterkiefer","Zahnfleisch-/Zahnerkrankungen, Fazialisparese","Akupressur bei Würgereiz",false],
+];
+
+const HERZ_POINTS = [
+  ["He1","Jiquan","—","Axilla, medial der A. axillaris (Abduktion)","Lokal, Schweißdrüsenabszess","0,5 Cun",true],
+  ["He3","Shaohai","Wasserpunkt, tonisiert He-Yang","Mulde radial vom Epikondylus ulnaris","Lokal, klärt den Shen","'Punkt der Lebensfreude'",true],
+  ["He4","Lingdao","—","1,5 Cun proximal von He7","Lokal","0,5 Cun",false],
+  ["He5","Tongli","Luo-Punkt (Yin stärkend)","1 Cun proximal von He7","Aphasie, rauhe Stimme, Tachykardie, Schlafstörungen","0,5 Cun",true],
+  ["He6","Yinxi","Xi-Punkt","0,5 Cun proximal von He7","Funktionelle Herzbeschwerden, Angina pectoris, Tachykardie","0,5 Cun",true],
+  ["He7","Shenmen","Meridian-FP, Yuan, Sedierungspunkt, Erde","Handgelenksbeugefalte, proximal Os pisiforme","Anspannung, Sucht/Entzug, Schlaflosigkeit, Prüfungsangst, Angina pectoris","0,5 Cun von lateral/volar",true],
+  ["He8","Shaofu","Feuerpunkt","Zw. Metacarpale 4/5","M. Raynaud, M. Dupuytren, heiße Handflächen","0,5 Cun",false],
+  ["He9","Shaochong","Tonisierungspunkt, Holz, Jing-Punkt","Radialer Nagelwinkel Dig. 5","Palpitation, Kollaps, HRST, Angst, Schwindel","He9-8 Akupressur",true],
+];
+
+const DUENNDARM_POINTS = [
+  ["Dü1","Shaoze","Jing-Well-Punkt","Laterale Nagelfalz Kleinfinger","Lokal; Yang sed. bei Kopfschmerz, Fieber","1 Fen",true],
+  ["Dü3","Houxi","Meridian-FP, Tonisierung, Kardinal Du Mai","Ulnarer Rand Handquerfalte, prox. MCP5","Torticollis, HWS, Tinnitus, Kopfschmerz","Orthograd stechen, Cave Nervenreizung",true],
+  ["Dü4","Wangu","Yuan-Punkt","Zw. Basis MCP und Os triquetrum","Lokal; Ulcus duodeni, Yang im Dünndarm","Senkrecht 3 Fen",false],
+  ["Dü5","Yanggu","Feuerpunkt","Zw. Os triquetrum und Styloid","Lokal","Senkrecht 3 Fen",false],
+  ["Dü6","Yanglao","Xi-Punkt","Mulde radial vom Styloid (Supination)","Akute Nacken-/Schulterschmerzen","Senkrecht bis 0,5 Cun",true],
+  ["Dü7","Zhizheng","Luo-Punkt","5 Cun proximal Handgelenk, volar Ulna","BWS/LWS, Ischialgien","One-Point Ischialgie im Bl-Bereich (S1)",false],
+  ["Dü8","Xiaohai","Sedierungspunkt","Zw. Epikondylus ulnaris und Olecranon","Yang-Fülle (Ulcus duodeni)","0,5 Cun tangential, Cave N. ulnaris",true],
+  ["Dü9","Jianzhen","—","1 Cun über dorsaler Axillarfalte","Dorsaler Schulterschmerz","1-1,5 Cun",true],
+  ["Dü10","Naoshu","Meridian-FP, Tonisierung, Kardinal Du Mai","Kaudal des Akromionpols","Dorsaler Schulterschmerz, Adhäsive Kapsulitis, PHS","1-1,5 Cun",true],
+  ["Dü11","Tianzong","—","Zentrum Fossa infraspinata","Häufiger Triggerpunkt","1 Cun",true],
+  ["Dü12","Bingfeng","Kreuzungsregion Gb/Di/SJ/Dü","Senkrecht über Dü11, Fossa supraspinata","Schulterschmerz, Supraspinatussyndrom","0,5-0,7 Cun, Cave Foramen supraspinatae",false],
+  ["Dü13","Quyuan","—","Ansatz M. levator scapulae","HWS-Nacken, häufiger Triggerpunkt","Bis 1 Cun schräg",false],
+  ["Dü14","Jianwaishu","—","3 Cun lateral BWK1 Unterkante","HWS-Nacken","0,7 Cun schräg",false],
+  ["Dü15","Jianzhongshu","—","2 Cun lateral HWK7 Unterkante","HWS, Nacken","Bis 1 Cun schräg",false],
+  ["Dü17","Tianrong","—","Hinter Unterkieferwinkel, vor SCM","Dysarthrie, Globusgefühl, Trigeminus","0,8 Cun schräg, Cave V. jugularis/A. carotis",false],
+  ["Dü18","Quanliao","—","Schnittpunkt lat. Augenwinkel/Jochbein","Zahnschmerzen, Trigeminus, Sinusitis maxillaris","0,5 Cun senkrecht",true],
+  ["Dü19","Tinggong","—","Vor dem Tragus (Mund leicht geöffnet)","Kiefergelenk, Ohr, Schwerhörigkeit, Tinnitus","Bis 1 Cun senkrecht",true],
+];
+
+const BLASE_POINTS = [
+  ["Bl1","Jingming","—","0,1 Cun mediokranial inn. Augenwinkel","Augenerkrankungen","0,3 Cun tangential",true],
+  ["Bl2","Zanzhu","—","Mediales Augenbrauenende","Kopfschmerz, Sinusitis frontalis, Fazialisparese","0,3 Cun tangential",true],
+  ["Bl3","Meichong","—","0,5 Cun innerhalb Haarlinie, über Bl2","Kopfschmerz, Sinusitis","0,5 Cun tangential",false],
+  ["Bl10","Tianzhu","—","1,3 Cun lateral Protub. occ., Trapeziuswulst","HWS, Kopfschmerz, 'Blasenkopfschmerz'","Senkrecht 1 Cun, Triggerpunkt",true],
+  ["Bl11","Dazhu","Meisterpunkt Knochen","BWK1","Vertreibt Wind, klärt Hitze","—",true],
+  ["Bl12","Fengmen","Kreuzungspunkt Du Mai","BWK2","HWS/BWS, Infekte, vertreibt Wind","Moxa",false],
+  ["Bl13","Feishu","Shu-Punkt Lunge","BWK3","BWS, Infekte, Bronchitis, Pneumonie","Ton. bei Lu Yang/Qi-Mangel",true],
+  ["Bl14","Jueyinshu","Shu-Punkt Perikard","BWK4","HRST, funktionelle Herzbeschwerden","—",false],
+  ["Bl15","Xinshu","Shu-Punkt Herz","BWK5","Angina pectoris, HRST, Schlafstörungen","—",true],
+  ["Bl17","Geshu","Shu-Punkt Zwerchfell, Meisterpunkt Blut","BWK7","Singultus, Parese Zwerchfell, Blutmangel","Bewegt/tonisiert Blut",false],
+  ["Bl18","Ganshu","Shu-Punkt Leber","BWK9","Flankenschmerz, Yang-Mangel Leber","—",true],
+  ["Bl19","Danshu","Shu-Punkt Gallenblase","BWK10","Cholezystitis, Hepatitis, Gastritis","—",false],
+  ["Bl20","Pishu","Shu-Punkt Milz/Pankreas","BWK11","Qi-Mangel, Diarrhoe, Meteorismus","—",true],
+  ["Bl21","Weishu","Shu-Punkt Magen","BWK12","Gastritis, Ulcus, Maldigestion","—",true],
+  ["Bl22","Sanjiaoshu","Shu-Punkt Sanjiao","LWK1","Meteorismus, Nahrungsstau, Ödeme","—",false],
+  ["Bl23","Shenshu","Shu-Punkt Niere","LWK2","Fertilitätsstörungen, Nephritis, Dysmenorrhoe","Stärkt Nieren-Yang",true],
+  ["Bl24","Qihaishu","—","LWK3","Dysmenorrhoe","—",false],
+  ["Bl25","Dachangshu","Shu-Punkt Dickdarm","LWK4","LWS-Syndrom, Diarrhoe, Obstipation, Colitis","—",false],
+  ["Bl26","Guanyuanshu","—","LWK5","LWS-Syndrom, Inkontinenz","Kein Shu-Punkt",false],
+  ["Bl27","Xiaochangshu","Shu-Punkt Dünndarm","Sakralöffnung 1","Unterbauch, Diarrhoe, Enuresis, Inkontinenz","—",true],
+  ["Bl28","Pangguanshu","Shu-Punkt Blase","Sakralöffnung 2","Prostatitis, HWI, Harnverhalt","—",true],
+  ["Bl29","Zhonglüshu","—","Sakralöffnung 3","Lokal","0,5-1 Cun",false],
+  ["Bl30","Baihuanshu","—","Sakralöffnung 4","Hämorrhoiden, Rektuminkontinenz","0,5-1 Cun",true],
+  ["Bl31-34","Shangliao/Ciliao/Zhongliao/Xialiao","'Liao-Punkte'","Sakralöffnungen 1-4","LWS, ISG, Dysmenorrhoe, Wehenschwäche","Senkrecht 0,7-1,5 Cun",true],
+  ["Bl35","Huiyang","—","0,5 Cun lat. kaudales Steißbeinende","Coccygodynie, Hämorrhoiden","0,8 Cun",false],
+  ["Bl36","Chengfu","—","Mitte Glutealquerfalte","Ischialgie, Hüfte","1-3 Cun",true],
+  ["Bl37","Yinmen","Meridianfernpunkt","6 Cun unter Bl36","Ischialgie, Hüfte, Muskelatrophie","1-2 Cun",false],
+  ["Bl40","Weizhong","Meridian-/Areal-FP, Erde","Mitte Kniequerfalte","WS, Hüfte, Paresen, Knie (Bakerzyste)","Tonisiert Bl-Yin",true],
+  ["Bl43","Gaohuangshu","Spirituell, ton. Lu/He/Ni/Mp","3 Cun lat. BWK4 Unterkante","BWS-Schmerz ausstrahlend Thorax/Herz","—",true],
+  ["Bl44","Shentang","Spirituell, ton. Lu/He/Ni/Mp","3 Cun lat. BWK5 Unterkante","BWS-Schmerz ausstrahlend Thorax/Herz","—",false],
+  ["Bl54","Zhibian","—","3 Cun lat. Rima ani oberes Ende","Gesäßschmerz, ISG, Ischialgie","Bis Periost, bis 10 cm",false],
+  ["Bl57","Chengshan","—","8 Cun unter Bl40","Wade, Krämpfe, Ischialgie, Hämorrhoiden","Senkrecht bis 1 Cun",true],
+  ["Bl58","Feiyang","Luo-Punkt","7 Cun über Bl60","LWS, Ischialgie, Paresen, Kopfschmerzen","Senkrecht bis 2 Cun",true],
+  ["Bl60","Kunlun","Distaler Meridianfernpunkt","Zw. Malleolus lat. und Achillessehne","LWS, HWS, Ischialgie, Achillodynie","0,5-1 Cun",true],
+  ["Bl62","Shenmai","Kardinalpunkt Yang-Qiao-Mai","Mulde unter Malleolus lateralis","OSG, Schwindel, Schlaflosigkeit","Vgl. He7 Shenmen",true],
+  ["Bl63","Jinmen","Xi-Punkt","Zw. Calcaneus und Cuboid","Nierenkolik, Blasenkrämpfe","Sediert Yin u. Yang",false],
+  ["Bl64","Jinggu","Yuan-Punkt","Distal Basis 5. Metatarsale","LWS, HWS, Kopfschmerzen","Klärt den Geist",false],
+  ["Bl65","Shugu","Sedierungspunkt","Prox. Köpfchen Os metatarsale 5","Yang-Blasen-Kopfschmerzen","—",false],
+  ["Bl66","Zutonggu","Hauselement-Punkt","Distal Basis 5. Zehe lateral","Nackensteife, Nasenbluten","—",false],
+  ["Bl67","Zhiyin","Tonisierungspunkt","Laterale Nagelfalz","Kopfschmerzen, Augenerkrankungen, Sinusitis","Moxa bei Steißlage",true],
+];
+
+const NIERE_POINTS = [
+  ["Ni1","Yongquan","Sedierungspunkt","Fußsohle zw. 2./3. MTP-Gelenk","Stärkung Nieren-Yang (Moxa), Akupressur Kollaps","0,5 Cun",true],
+  ["Ni2","Rangu","—","Frontoplantare Mulde am Os naviculare","Lokal","—",false],
+  ["Ni3","Taixi","Meridian-FP, Yuan-Punkt","Zw. Malleolus medialis und Achillessehne","LWS, Knie, Tinnitus, Infertilität, Impotenz","Reizung N. tibialis; +Bl23 bei Ni-Yang-Mangel",true],
+  ["Ni4","Dazhong","Luo-Punkt","Dorsokaudal von Ni3","Fersenschmerz, chron. Zystitis/Erschöpfung","Senkrecht 0,4 Cun",false],
+  ["Ni5","Shuiquan","Xi-Punkt","1 Cun unter Ni3","Nierenkolik, Dysmenorrhoe, Prolaps","Sedierende Technik",false],
+  ["Ni6","Zhaohai","Kardinalpunkt Yin-Qiao-Mai","Softspot unter Malleolus medialis","Dysmenorrhoe, Juckreiz, klimakterisch","Ton. Punkt für Yin",true],
+  ["Ni7","Fulio","Tonisierungspunkt","2 Cun über Ni3, ventral Achillessehne","Ni-Yin-Mangel, LWS-Syndrom, Nachtschweiß","—",true],
+  ["Ni10","Yingu","Wasser-Hauselementpunkt","Zw. Semimembranosus/-tendinosus","Ni-Yin-Mangel, Knie, Impotenz","Vgl. Le8",true],
+];
+
+const DUMAI_POINTS = [
+  ["Du1","Chang Qiang","—","Zw. Anus und Spitze Os coccygis","Hämorrhoiden, Pruritus, Inkontinenz","Bis 0,5 Cun senkrecht",false],
+  ["Du2","Yao Shu","—","Zw. Os coccygis und sacrum, Hiatus sacralis","Steißbeinschmerz, LWS-Schmerz","Bis 1 Cun, Moxa",false],
+  ["Du3","YaoYang Guan","—","Unterhalb Dornfortsatz L4","Lumbosakralregion, gynäkologisch","Bis 0,5 Cun senkrecht",false],
+  ["Du4","Mingmen","Tonisiert Yuan-Qi/Ni-Yang","Zwischen L2 und L3","Urogenital, Fertilität, Tinnitus","Ressourcen schonen, nicht sedieren",true],
+  ["Du8","Jinsuo","—","Unterhalb Dornfortsatz Th9","Beruhigt Leber-Wind, Verspannung, Zorn","Bis 0,5-1 Cun",true],
+  ["Du14","Dazui","—","Unterhalb C7","Infekte, Fieber, HWS-Syndrom, Immunmodulation","Ton./Sed. je nach Wei-Qi",true],
+  ["Du15","Yamen","—","Zw. HWK1/2","Nackensteifigkeit, HWS","Max. 0,5 Cun, Cave nicht zu tief",true],
+  ["Du16","Fengfu","—","Unterhalb Protub. occ., 1 Cun über Haaransatz","Kopfschmerz, HWS, TIA, Apoplex, Aphasie","0,8 Cun, Cave nicht schräg aufwärts",true],
+  ["Du20","Baihui","Treffpunkt der Meridiane","5 Cun dorsal Haaransatzlinie","Kopfschmerz, Anspannung, Prüfungsangst","Sed. nach hinten/Ton. nach vorne",true],
+  ["Du26","Renzong","—","Übergang oberes/mittleres Philtrum-Drittel","Koma, epileptischer Anfall, Rückenschmerz","Akupressur bei Koma",true],
+];
+
+const PERIKARD_POINTS = [
+  ["Pe1","Himmelsteich","—","4. ICR, 1 Cun lateral der Mamille","Lokal, HRST, Mastitis","Cave Pneumothorax, max. 0,5 Cun schräg",false],
+  ["Pe3","Gewundener Teich","Wasserpunkt","Ellenbogengelenksquerfalte, ulnar Bizepssehne","Lokal (Epicondylitis uln.), kühlt Hitze","0,3 Cun",true],
+  ["Pe4","Spaltentor","Xi-Punkt","5 Cun proximal von Pe7","Akute funktionelle Herz-Kreislaufstörungen","0,5-1 Cun",false],
+  ["Pe6","Innere Grenze","Luo-Punkt, Areal-FP Thorax, Meridian-FP, Kardinal","2 Cun proximal Handgelenksquerfalte","Übelkeit, Erbrechen, Herz-Kreislauf, innere Unruhe","schaltet Yin Wei Mai ein",true],
+  ["Pe7","Spalte des Yin","Sedierungspunkt, Yuan-Punkt","Handgelenksbeugefalte","Funktionelle Herzbeschwerden, Angina pectoris, Tachykardie","0,5 Cun",true],
+  ["Pe8","Palast der Mühen","Hauselementpunkt (Feuer)","Zw. Metacarpale II+III","Kalte Hände, Karpaltunnelsyndrom","Punktion schmerzhaft",false],
+  ["Pe9","—","Tonisierungspunkt, Holzpunkt, Jing-Punkt","Fingerkuppe Dig. III","Palpitation, Kollaps, HRST, Angst, Fieber","Bluten lassen bei Fieber",true],
+];
+
+const SANJIAO_POINTS = [
+  ["SJ1","Guanchong","Jing-Punkt, Metallpunkt","Ulnarer Nagelwinkel Dig. IV","Kopf-/Armschmerzen, Laryngo-Pharyngitis","0,3 Cun",true],
+  ["SJ3","Zhingzhu","Tonisierungspunkt, Holzpunkt","Übergang Schaft-Köpfchen Mc IV/V","Ohrerkrankungen, Tinnitus, Schwindel","0,3 Cun",true],
+  ["SJ4","Yangchi","Yuan-Punkt","Dorsale Handgelenksquerfalte","'Katerpunkt', Schulter-Armschmerzen","0,3 Cun",false],
+  ["SJ5","Waiguan","Luo-Punkt, Meridianfernpunkt, Kardinal","2 Cun prox. dorsale Handgelenksquerfalte","Schulterschmerz, HWS-Syndrom, detonisiert Trapezius","0,5 Cun",true],
+  ["SJ6","Zhigou","Feuer-Punkt","3 Cun proximal","Schulter-Armschmerz, Magen-Darm-Erkrankungen","'One-Point' akute Nackensteifigkeit",false],
+  ["SJ8","Sanyangluo","Gruppen-Luo-Punkt","4 Cun proximal","Schulter-/Thorax-/Nackenschmerz","'One-Point' Rippenprellung",true],
+  ["SJ10","Tianjing","Sedierungspunkt","Fossa olecrani","Hitzeprozesse (Pruritus, Urtikaria), Ellenbogenschmerz","Entgegen Meridian stechen = Sedierung",false],
+  ["SJ13","Naohui","—","Hinterrand Deltamuskelspitze","Lokal Schulterschmerzen","1-2 Cun",true],
+  ["SJ14","Jianliao","—","Hinteres Schulterauge","Lokal Schulterschmerzen","0,5-1 Cun parallel Akromion",true],
+  ["SJ15","Tianliao","—","Mitte dorsales Akromion - C7","Schulter-/Nackenschmerz, oft Triggerpunkt","1 Cun bis Periost",true],
+  ["SJ17","Yifeng","—","Hinter Ohrläppchen, vor Mastoid","HWS-Blockierungen, Schwindel, Tinnitus","Tief, kein Sprechen/Kopfdrehen",true],
+  ["SJ21","Ermen","—","Vor dem Tragus (oberster Ohrpunkt)","Ohrenerkrankungen, Kiefergelenksprobleme","Cave A. temporalis",true],
+  ["SJ23","Sizhukong","—","Laterales Augenbrauenende","Seitlicher Kopfschmerz, Schwindel, Tinnitus","0,3 Cun, für akute Augenerkrankungen",true],
+];
+
+const GALLENBLASE_POINTS = [
+  ["Gb1","Tongziliao","—","0,5 Cun seitlich lat. Augenwinkel","Kopfschmerz, Trigeminusneuralgie II, Augenerkrankungen","0,5 Cun",true],
+  ["Gb2","Tinghui","—","Vor Incisura intertragica","Kiefergelenk/Ohr, Tinnitus, Kopfschmerz","0,5 Cun",true],
+  ["Gb8","Shuaigu","—","1,5 Cun oberhalb Ohrspitze","Temp./parietaler Kopfschmerz, M. Menière, Schwindel","Tangential 0,5-1 Cun",true],
+  ["Gb14","Yangbai","—","1 Cun über Augenbraue, Pupillarlinie","Stirn-/Temporalkopfschmerz, Sinusitis, Trigeminusneuralgie I","Tangential 0,5-1 Cun",false],
+  ["Gb20","Fengchi","Windpunkt","Grube Occiput/lat. Trapeziusrand","Nacken-/Hinterkopfschmerz, Schwindel, Wind-Erkrankungen","Schräg Rtg. geg. Auge",true],
+  ["Gb21","Jianjing","—","Höchster Punkt Schulter, über SJ15","Nacken-/Schulterschmerz, Qi-Verteilungsstörung","Cave Pneumothorax",true],
+  ["Gb24","Riyue","Mu-Punkt Gb","MCL, 7. ICR","Störungen mittlerer SJ, Gallenkolik, Schluckauf","Cave Pneumothorax",false],
+  ["Gb25","Jingmen","Mu-Punkt Niere","Hintere Axillarlinie, Ende 12. Rippe","Interkostalneuralgie, Nierenkolik","0,5-1 Cun",false],
+  ["Gb30","Huantiao","—","Zw. Hiatus sacralis und Trochanter major","Coxalgie, Ischialgie, ISG-Störungen","Bis 10 cm, Vorsicht N. ischiadicus",true],
+  ["Gb31","Fengshi","Wind-Punkt","7 Cun über Kniegelenksquerfalte","Hüft-/Rücken-/Knieschmerzen","Bis Hüftgelenkskapsel",false],
+  ["Gb34","Yanglingquan","Meisterpunkt Muskel/Sehnen, Meridian-FP","Ventrokaudal Fibulaköpfchen","Knie, Muskel-Sehnen-Erkrankungen, Spasmolyse","0,5-1 Cun",true],
+  ["Gb35","Yangjiao","—","7 Cun über Malleolus lat., Fibula-Hinterkante","Knie- und Fußschmerzen","0,5-1 Cun",false],
+  ["Gb36","Waiqiu","Xi-Punkt","7 Cun, Fibula-Vorderkante","Lokal, energetisch","0,5-1 Cun",false],
+  ["Gb37","Guangming","Luo-Punkt","5 Cun, Fibula-Vorderkante","Lokal, energetisch","0,5-1 Cun",false],
+  ["Gb38","Yangfu","Sedierungspunkt","4 Cun, Fibula-Vorderkante","Lokal, energetisch","0,5-1 Cun",true],
+  ["Gb39","Xuanzhong","Meisterpunkt Nerven","3 Cun, Fibula-Hinterkante","Lokal, meridianbezogene Störungen","0,5-1 Cun",true],
+  ["Gb40","Qiuxu","Yuan-Punkt","Grube ventrokaudal Malleolus lat.","OSG, Handgelenksdistorsion, Gb-Kopfschmerz","Bis kurz vor Periost",false],
+  ["Gb41","Zulinqi","Meridian-FP, Kardinal (Dai Mai)","Übergang Schaft-Basis Mt IV/V","Fußschmerzen, Menstruationsbeschwerden, PMS","Bis kurz vor Periost",true],
+  ["Gb43","Xiaxi","Tonisierungspunkt, Wasserpunkt","Schwimmhaut Dig. IV/V","Fußwurzel-, Kopf-, Flankenschmerz","0,5 Cun",true],
+  ["Gb44","Zuqiaoyin","Jing-Well-Punkt","Lateraler Nagelwinkel 4. Zehe","Yang-Exzess, Gb-Migräne","Bluten oder sedieren",true],
+];
+
+const LEBER_POINTS = [
+  ["Le1","Dadun","Jing-Well-Punkt","Lateraler Nagelwinkel Großzehe","Lokal, urogenitale Störungen","0,3 Cun",true],
+  ["Le2","Xingjian","Sedierungspunkt, Feuerpunkt","Schwimmhaut 1./2. Zehe","Scheitel-Kopfschmerz, Augenerkrankungen, Hypertonie","0,5 Cun",true],
+  ["Le3","Taichong","Yuan-Punkt, Erde, Meridian-FP","Zw. Metatarsale I+II proximal","Menstruationsstörungen, Kopfschmerz, psychische Entspannung","'Leber 3 - immer dabei'; 4 Tore mit Di4",true],
+  ["Le5","Ligou","Luo-Punkt","5 Cun über Malleolus med., Tibiahinterkante","Unterschenkelschmerzen, urogenitale Störungen","0,5-1 Cun",false],
+  ["Le6","Zhongdu","Xi-Punkt","7 Cun über Malleolus med., Tibiahinterkante","Akute Leber-/Gb-Qi-Störungen (Kolik)","0,5-1 Cun",false],
+  ["Le8","Ququan","Tonisierungspunkt, Wasserpunkt","Kniegelenksquerfalte vor Semimembranosus/-tendinosus","Knieschmerzen, urogenitale Störungen","Vergleiche Ni10",true],
+  ["Le13","Zhangmen","Mu-Punkt Milz, Meisterpunkt Yin-Organe","Mittlere Axillarlinie, Ende 11. Rippe","Beeinflusst Yin aller Zang-Organe","0,3-0,5 Cun",true],
+  ["Le14","Qimen","Mu-Punkt Leber","6. ICR, MCL","Thorax-/Abdominalschmerz, akute Leber-Qi-Störungen","Cave Pneumothorax; vgl. Gb24",true],
+];
+
+const EXTRAPUNKTE_POINTS = [
+  ["Ex-HN1","Sishencong","—","4x 1 Cun um Du20 herum","Schlafstörungen, psychische Störungen, Kopfschmerz","Entspricht Kronenchakra",false],
+  ["Ex-HN","Anmian 1+2","—","Strecke SJ17-Gb20, geviertelt","Schlafstörungen","0,5-1 Cun tangential",false],
+  ["Ex-HN3 (Ex1)","Yintang","—","Zwischen den Augenbrauen","Rhinitis, NNH-Entzündung, Kopfschmerz","Tangential kaudal mit Knochenkontakt",true],
+  ["Ex-HN5 (Ex2)","Taiyang","—","Lateral des Orbitarandes, Braue/Unterlid","Kopfschmerz, Trigeminusneuralgie, Fazialisparese","0,5-1 Cun orthograd",true],
+  ["Ex-R1","Dingchuan","—","0,5 Cun lateral von Du14","Asthma","Immer mit Du14 ('Krähenfuß')",true],
+  ["Ex-R2","Huatuo","—","28 Paare, 0,5 Cun lat. Proc. spinosi","Rückenschmerz, Radikulitis, unterstützt Shu-Punkte","Max. bis Wirbelkörper/Facette",true],
+  ["Ex-R8","Shiqizhui","—","Unterhalb LWK5 auf Du Mai","Medialer Kreuzschmerz, Dysmenorrhoe","1-2 cm tief, kann Wehen auslösen",true],
+  ["Ex-BF1","Kuangu","—","1,5 Cun med./lat. von Ma34 (Paar)","Hüft- und Kniegelenksschmerz","—",true],
+  ["Ex-BF4 (Ex32)","Neixiyan","—","Mediales Knieauge","Knieschmerz","—",false],
+  ["Ex-BF5","Xixan (Ma35)","—","Laterales Knieauge","Knieschmerz","—",true],
+  ["Ex-BF10","Bafeng","—","Interdigitalfalten der Zehen","Morton-Neuralgie, Arthritis, Metatarsalgie","Leitet Hitze aus",true],
+  ["Ex-BF11","Duyin","Gynäk. Spezialpunkt","Plantar, Falte DIP-Gelenk 2. Zehe","Akute Angina pectoris, Dysmenorrhoe","—",true],
+  ["Ex-UE","Baxie","—","Interdigitalfalten der Finger","Arthritis, pcP, springender Finger","Leitet Hitze aus",false],
+];
+
+/* =================== STATE =================== */
+let state = {
+  tab: "cards",
+  modFilter: "all",
+  catFilter: "all",
+  deck: [],
+  idx: 0,
+  flipped: false,
+  quiz: { pool:[], questions:[], qi:0, score:0, results:[], active:false }
+};
+
+/* =================== HELPERS =================== */
+function currentPool(){
+  return ALL_FAKTEN.filter(f =>
+    (state.modFilter === "all" || f.modul === state.modFilter) &&
+    (state.catFilter === "all" || f.kategorie === state.catFilter)
+  );
+}
+function moduleLabel(m){
+  if(m === "1") return "Modul 1 · Lunge";
+  if(m === "1b") return "Modul 1 · Dickdarm";
+  if(m === "2") return "Modul 2 · Ma/MP/Ren";
+  if(m === "3") return "Modul 3 · He/Dü/Bl/Ni/Du";
+  if(m === "4") return "Modul 4 · Pe/SJ/Gb/Le";
+  return m;
+}
+function badgeClass(m){ return m === "1b" ? " modul-b" : (m === "4" ? " modul-c" : (m === "3" ? " modul-d" : (m === "2" ? " modul-e" : ""))); }
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+/* =================== FILTER UI =================== */
+function populateFilters(){
+  const modSel = document.getElementById('modFilter');
+  const catSel = document.getElementById('catFilter');
+  modSel.innerHTML = `<option value="all">Alle Module</option>
+    <option value="1">Modul 1 · Lunge</option>
+    <option value="1b">Modul 1 · Dickdarm</option>
+    <option value="2">Modul 2 · Ma/MP/Ren</option>
+    <option value="3">Modul 3 · He/Dü/Bl/Ni/Du</option>
+    <option value="4">Modul 4 · Pe/SJ/Gb/Le</option>`;
+  function refreshCats(){
+    const mod = modSel.value;
+    const cats = [...new Set(ALL_FAKTEN.filter(f=> mod==="all"||f.modul===mod).map(f=>f.kategorie))];
+    catSel.innerHTML = `<option value="all">Alle Kategorien</option>` + cats.map(c=>`<option value="${c}">${c}</option>`).join("");
+  }
+  refreshCats();
+  modSel.addEventListener('change', ()=>{ state.modFilter = modSel.value; state.catFilter="all"; refreshCats(); onFilterChange(); });
+  catSel.addEventListener('change', ()=>{ state.catFilter = catSel.value; onFilterChange(); });
+}
+function onFilterChange(){
+  buildDeck();
+  renderCountLabel();
+  if(state.tab === "browse") renderBrowse();
+}
+function renderCountLabel(){
+  document.getElementById('countLabel').textContent = currentPool().length + " Fakten im Filter";
+}
+
+/* =================== MERIDIAN TRACK (signature element) =================== */
+function renderTrack(svgEl, total, current){
+  if(total <= 0){ svgEl.innerHTML=""; return; }
+  const w = 600, h = 34, midY = 17;
+  let path = `M 6 ${midY}`;
+  const step = (w-12) / Math.max(total-1,1);
+  for(let i=1;i<total;i++){ path += ` L ${6+i*step} ${midY}`; }
+  const dots = [];
+  for(let i=0;i<total;i++){
+    const cx = total===1 ? 6 : 6+i*step;
+    const filled = i < current;
+    const isNow = i === current;
+    dots.push(`<circle class="meridian-dot" cx="${cx}" cy="${midY}" r="${isNow?6:4}" fill="${filled||isNow ? 'var(--jade)':'var(--paper-line)'}" stroke="${isNow?'var(--gold)':'none'}" stroke-width="2"/>`);
+  }
+  svgEl.innerHTML = `<path class="path-bg" d="${path}"/>${dots.join("")}`;
+}
+
+/* =================== CARDS TAB =================== */
+function buildDeck(){
+  state.deck = shuffle(currentPool());
+  state.idx = 0;
+  state.flipped = false;
+  renderCard();
+}
+function renderCard(){
+  const total = state.deck.length;
+  const posLabel = document.getElementById('fcPos');
+  if(total === 0){
+    document.getElementById('fcBadge').textContent = "—";
+    document.getElementById('fcQuestion').textContent = "Keine Karten im aktuellen Filter.";
+    document.getElementById('fcAnswer').style.display = "none";
+    document.getElementById('fcHint').style.display = "none";
+    posLabel.textContent = "0 / 0";
+    document.getElementById('ratingRow').style.display = "none";
+    renderTrack(document.getElementById('cardTrackSvg'), 0, 0);
+    return;
+  }
+  const f = state.deck[state.idx];
+  const badge = document.getElementById('fcBadge');
+  badge.textContent = f.kategorie;
+  badge.className = "badge" + badgeClass(f.modul);
+  document.getElementById('fcPin').style.visibility = f.wichtig ? "visible" : "hidden";
+  document.getElementById('fcQuestion').textContent = f.frage;
+  document.getElementById('fcAnswer').textContent = f.antwort;
+  document.getElementById('fcAnswer').style.display = state.flipped ? "block" : "none";
+  document.getElementById('fcHint').style.display = state.flipped ? "none" : "block";
+  document.getElementById('fcHint').textContent = "Zum Umdrehen tippen";
+  posLabel.textContent = `${state.idx+1} / ${total}`;
+  document.getElementById('ratingRow').style.display = state.flipped ? "flex" : "none";
+  renderTrack(document.getElementById('cardTrackSvg'), total, state.idx);
+}
+function flipCard(){
+  if(state.deck.length === 0) return;
+  state.flipped = !state.flipped;
+  renderCard();
+}
+function nextCard(){
+  if(state.deck.length === 0) return;
+  state.idx = (state.idx + 1) % state.deck.length;
+  state.flipped = false;
+  renderCard();
+}
+function prevCard(){
+  if(state.deck.length === 0) return;
+  state.idx = (state.idx - 1 + state.deck.length) % state.deck.length;
+  state.flipped = false;
+  renderCard();
+}
+
+/* =================== QUIZ TAB =================== */
+function startQuiz(){
+  const pool = currentPool();
+  const n = Math.min(parseInt(document.getElementById('quizLen').value,10), pool.length);
+  if(pool.length < 2){
+    alert("Zu wenige Fakten im aktuellen Filter für ein Quiz (mind. 2 nötig).");
+    return;
+  }
+  state.quiz.pool = pool;
+  state.quiz.questions = shuffle(pool).slice(0, n);
+  state.quiz.qi = 0;
+  state.quiz.score = 0;
+  state.quiz.results = [];
+  state.quiz.active = true;
+  document.getElementById('quizIntro').style.display = "none";
+  document.getElementById('quizResult').style.display = "none";
+  document.getElementById('quizPlay').style.display = "block";
+  renderQuizQuestion();
+}
+function buildOptions(correct, pool){
+  const sameCategory = pool.filter(p => p.kategorie === correct.kategorie && p.antwort !== correct.antwort);
+  const others = pool.filter(p => p.antwort !== correct.antwort && !sameCategory.includes(p));
+  const distractors = shuffle([...sameCategory, ...others]).slice(0,3).map(p=>p.antwort);
+  while(distractors.length < 3 && pool.length>1){
+    const rand = pool[Math.floor(Math.random()*pool.length)].antwort;
+    if(rand !== correct.antwort && !distractors.includes(rand)) distractors.push(rand);
+    else if(distractors.length>=pool.length-1) break;
+  }
+  return shuffle([correct.antwort, ...distractors]);
+}
+function renderQuizQuestion(){
+  const q = state.quiz.questions[state.quiz.qi];
+  const badge = document.getElementById('quizBadge');
+  badge.textContent = q.kategorie;
+  badge.className = "badge" + badgeClass(q.modul);
+  document.getElementById('quizQ').textContent = q.frage;
+  document.getElementById('quizScorePill').textContent = `${state.quiz.score} / ${state.quiz.qi}`;
+  document.getElementById('btnNextQ').style.display = "none";
+  renderTrack(document.getElementById('quizTrackSvg'), state.quiz.questions.length, state.quiz.qi);
+
+  const opts = buildOptions(q, state.quiz.pool);
+  const optsEl = document.getElementById('quizOpts');
+  optsEl.innerHTML = "";
+  opts.forEach(optText => {
+    const btn = document.createElement('button');
+    btn.className = "opt";
+    btn.textContent = optText;
+    btn.addEventListener('click', () => selectAnswer(optText, q, opts));
+    optsEl.appendChild(btn);
+  });
+}
+function selectAnswer(chosen, q, opts){
+  const optButtons = [...document.getElementById('quizOpts').children];
+  const isCorrect = chosen === q.antwort;
+  optButtons.forEach(b => {
+    b.disabled = true;
+    if(b.textContent === q.antwort) b.classList.add('correct');
+    else if(b.textContent === chosen) b.classList.add('wrong');
+  });
+  if(isCorrect) state.quiz.score++;
+  state.quiz.results.push({q, chosen, correct:isCorrect});
+  document.getElementById('quizScorePill').textContent = `${state.quiz.score} / ${state.quiz.qi+1}`;
+  document.getElementById('btnNextQ').style.display = "inline-block";
+  document.getElementById('btnNextQ').textContent = (state.quiz.qi+1 < state.quiz.questions.length) ? "Nächste Frage ▶" : "Ergebnis anzeigen ▶";
+}
+function nextQuizQuestion(){
+  state.quiz.qi++;
+  if(state.quiz.qi >= state.quiz.questions.length){
+    showQuizResult();
+  } else {
+    renderQuizQuestion();
+  }
+}
+function showQuizResult(){
+  document.getElementById('quizPlay').style.display = "none";
+  document.getElementById('quizResult').style.display = "block";
+  const total = state.quiz.questions.length;
+  const score = state.quiz.score;
+  document.getElementById('resultScore').textContent = `${score} / ${total}`;
+  const pct = Math.round((score/total)*100);
+  let msg = "";
+  if(pct === 100) msg = "Perfekt! Alle Punkte sitzen. 針";
+  else if(pct >= 80) msg = "Sehr gut – fast alles sicher.";
+  else if(pct >= 50) msg = "Solide Basis, ein paar Punkte noch üben.";
+  else msg = "Noch Übungsbedarf – schau dir die Karteikarten nochmal an.";
+  document.getElementById('resultMsg').textContent = msg;
+  const reviewEl = document.getElementById('reviewList');
+  reviewEl.innerHTML = state.quiz.results.map(r => `
+    <div class="review-item ${r.correct ? 'hit':'miss'}">
+      <div class="rq">${r.q.frage}</div>
+      <div class="ra">${r.correct ? '✓ richtig beantwortet' : '✗ Richtige Antwort: ' + r.q.antwort}</div>
+    </div>`).join("");
+}
+
+/* =================== BROWSE TAB =================== */
+function renderBrowse(){
+  const el = document.getElementById('browseList');
+  const items = currentPool();
+  if(items.length === 0){
+    el.innerHTML = `<div class="empty-state">Keine Fakten im aktuellen Filter.</div>`;
+    return;
+  }
+  el.innerHTML = items.map(f => `
+    <div class="browse-item">
+      <div class="cat-row">
+        <span class="badge${badgeClass(f.modul)}">${f.kategorie}</span>
+        ${f.wichtig ? '<span class="pin">★ Prüfungsrelevant</span>' : ''}
+      </div>
+      <div class="q">${f.frage}</div>
+      <div class="a">${f.antwort}</div>
+    </div>`).join("");
+}
+
+/* =================== POINTS TAB =================== */
+function renderPointTable(elId, data){
+  const el = document.getElementById(elId);
+  el.innerHTML = `
+    <thead><tr><th>Punkt</th><th>Name</th><th>Kategorie</th><th>Lage</th><th>Indikation</th><th>Hinweis</th></tr></thead>
+    <tbody>${data.map(r => `
+      <tr>
+        <td class="point-code">${r[0]}${r[6] ? ' ★':''}</td>
+        <td>${r[1]}</td>
+        <td>${r[2]}</td>
+        <td>${r[3]}</td>
+        <td>${r[4]}</td>
+        <td>${r[5]}</td>
+      </tr>`).join("")}</tbody>`;
+}
+
+/* =================== TABS =================== */
+function switchTab(tab){
+  state.tab = tab;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['cards','quiz','browse','points'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = (t===tab) ? 'block' : 'none';
+  });
+  if(tab === 'browse') renderBrowse();
+  if(tab === 'cards') renderCard();
+}
+
+/* =================== WIRE UP =================== */
+document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', ()=>switchTab(b.dataset.tab)));
+document.getElementById('flashcard').addEventListener('click', flipCard);
+document.getElementById('btnNext').addEventListener('click', nextCard);
+document.getElementById('btnPrev').addEventListener('click', prevCard);
+document.getElementById('btnShuffle').addEventListener('click', buildDeck);
+document.getElementById('btnAgain').addEventListener('click', (e)=>{ e.stopPropagation(); nextCard(); });
+document.getElementById('btnKnown').addEventListener('click', (e)=>{ e.stopPropagation(); nextCard(); });
+document.getElementById('ratingRow').addEventListener('click', (e)=>e.stopPropagation());
+document.getElementById('btnStartQuiz').addEventListener('click', startQuiz);
+document.getElementById('btnNextQ').addEventListener('click', nextQuizQuestion);
+document.getElementById('btnRetryQuiz').addEventListener('click', ()=>{
+  document.getElementById('quizResult').style.display = "none";
+  document.getElementById('quizIntro').style.display = "block";
+});
+
+/* =================== INIT =================== */
+populateFilters();
+renderCountLabel();
+buildDeck();
+renderPointTable('lungeTable', LUNGE_POINTS);
+renderPointTable('dickdarmTable', DICKDARM_POINTS);
+renderPointTable('magenTable', MAGEN_POINTS);
+renderPointTable('milzpankreasTable', MILZPANKREAS_POINTS);
+renderPointTable('renmaiTable', RENMAI_POINTS);
+renderPointTable('herzTable', HERZ_POINTS);
+renderPointTable('duenndarmTable', DUENNDARM_POINTS);
+renderPointTable('blaseTable', BLASE_POINTS);
+renderPointTable('niereTable', NIERE_POINTS);
+renderPointTable('dumaiTable', DUMAI_POINTS);
+renderPointTable('perikardTable', PERIKARD_POINTS);
+renderPointTable('sanjiaoTable', SANJIAO_POINTS);
+renderPointTable('gallenblaseTable', GALLENBLASE_POINTS);
+renderPointTable('leberTable', LEBER_POINTS);
+renderPointTable('extraTable', EXTRAPUNKTE_POINTS);
+</script>
+</body>
+</html>
